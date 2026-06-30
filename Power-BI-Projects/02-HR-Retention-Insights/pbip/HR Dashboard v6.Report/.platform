@@ -1,11 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
-    "type": "SemanticModel",
-    "displayName": "HR Dashboard v4"
+    "type": "Report",
+    "displayName": "HR Dashboard v6"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "92b15d15-94be-400e-860c-bb01289d2963"
+    "logicalId": "db74399d-518c-43cd-9d46-14ed078abda1"
   }
 }
