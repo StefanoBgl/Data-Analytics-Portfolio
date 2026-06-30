@@ -1,0 +1,54 @@
+table 'Area Level Correlation'
+	lineageTag: d2b93cec-249a-48af-9f56-612271447b45
+
+	measure Test2 =
+			
+			MAX('Area Level Correlation'[Fields])
+		lineageTag: c3e9f34f-2df8-453d-ae06-fbe1bc9e4d80
+
+	column Level
+		lineageTag: efc06f3a-bb12-4553-8d17-11c0f53e5a0b
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: Order
+
+		relatedColumnDetails
+			groupByColumn: Fields
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fields
+		lineageTag: a5b800de-a811-4131-b3fe-6f52e9c5b1b2
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: Order
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		isHidden
+		formatString: 0
+		lineageTag: 947b20d9-3d8d-4327-a17b-20ec60cb5ee2
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Area Level Correlation' = calculated
+		mode: import
+		source =
+				{
+				    ("Business Unit", NAMEOF('Measure'[Format Correlation BU]), 0),
+				    ("Department ", NAMEOF('Measure'[Format Correlation Department]), 1),
+				    ("Job Level", NAMEOF('Measure'[Format Correlation Job Level]), 2),
+				    ("Job Title", NAMEOF('Measure'[Format Correlation Job Title]), 3)
+				}
+
+	annotation PBI_Id = 8aad8087346542d6a53d3230ddfa4475
+

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "ae82f00b947d955c1029",
+  "position": {
+    "x": 0,
+    "y": 160.92324104470276,
+    "z": 1000,
+    "height": 383.59986565737461,
+    "width": 1859.7979693595476,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "Headcount charts",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "f337d504d62a520ea521"
+}

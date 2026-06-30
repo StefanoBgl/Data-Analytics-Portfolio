@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "737dd13720a513bb4c21",
+  "position": {
+    "x": 58.370105090171542,
+    "y": 704.75108188022932,
+    "z": 3000,
+    "height": 836.611403351955,
+    "width": 609.12839519596128,
+    "tabOrder": 0
+  },
+  "visualGroup": {
+    "displayName": "Employee Detail By Gender",
+    "groupMode": "ScaleMode"
+  }
+}

@@ -25,7 +25,7 @@ table 'DIM_Business Unit'
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\PBI Course - Anh Leimer\Project 2 - Linkedin Data Challenge\Dataset\HR Data Analysis_English.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("D:\Accelerate Career with Power BI\Project 2 - HR Analysis\Dataset\HR Data Analysis_English.xlsx"), null, true),
 				    TBL_Employees_Table = Source{[Item="TBL_Employees",Kind="Table"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(TBL_Employees_Table,{{"Employee ID", type text}, {"Full Name", type text}, {"Job Title", type text}, {"Department", type text}, {"Business Unit", type text}, {"Gender", type text}, {"Ethnicity", type text}, {"Age", Int64.Type}, {"Hire Date", type date}, {"Annual Salary", Int64.Type}, {"Bonus %", type number}, {"Country", type text}, {"City", type text}, {"Exit Date", type date}, {"Latitude", type number}, {"Longitude", type number}}),
 				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"Business Unit"}),

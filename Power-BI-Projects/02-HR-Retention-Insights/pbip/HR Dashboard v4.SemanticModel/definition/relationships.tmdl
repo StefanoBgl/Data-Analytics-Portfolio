@@ -27,11 +27,11 @@ relationship 4959d512-2212-98e8-ad0c-9fbd8331500f
 	fromColumn: FACT_Employees.'Gender Index'
 	toColumn: DIM_Gender.Index
 
-relationship 26345f68-ff78-bb71-f0e2-b307c2c0a119
-	fromColumn: FACT_Employees.'Job Index'
-	toColumn: 'DIM_Job Title'.Index
-
-relationship AutoDetected_072155d7-d67d-4b77-89a9-b71ff49450de
+relationship 2517f6ed-348f-d172-e11b-da5c3e0fb6d8
 	fromColumn: FACT_Employees.'Age Group Index'
-	toColumn: 'DIM_Age Group'.'Age Group Index'
+	toColumn: 'DIM_Age Group'.Index
+
+relationship 89e48cc1-7d0f-74b2-83e1-e0b6192cc52f
+	fromColumn: FACT_Employees.'Job Index'
+	toColumn: DIM_Job.Index
 

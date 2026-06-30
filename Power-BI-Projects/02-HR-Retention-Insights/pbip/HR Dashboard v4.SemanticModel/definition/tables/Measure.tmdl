@@ -1,41 +1,32 @@
 table Measure
 	lineageTag: 4378b528-876e-4c62-9445-64f655f8ad9c
 
-	measure 'Old_Number of Employees' =
-			--COUNT(FACT_Employees[Employee ID])
+	measure 'No of Employees' =
 			COUNTROWS(FACT_Employees)
+			-- The active relationship to date table is on the hire date. This is the base dax metric for number of employees.
 		formatString: #,0
+		displayFolder: Employees
 		lineageTag: d97d1d60-b22d-4d81-8f7f-ba307055daa9
 
-	measure 'Old_Working Employees' =
+	measure 'Employee Departures' =
 			
-			CALCULATE(
-			    [Old_Number of Employees],
-			    ISBLANK(FACT_Employees[Exit Date]) --|| YEAR(FACT_Employees[Exit Date]) > YEAR(FACT_Employees[Hire Date])
-			)
-		formatString: 0
-		displayFolder: Employees
-		lineageTag: 690cdff9-1e18-4f22-b019-e0db2aeccfd7
-
-	measure 'Employees Beginning of 2021' =
+			//VAR EmployeesLeft =
+			    CALCULATE(
+			        [No of Employees],
+			        USERELATIONSHIP(
+			            FACT_Employees[Exit Date],
+			            DIM_Date[Date]
+			        )
+			    )
 			
-			CALCULATE(
-			    [Old_Number of Employees],
-			    --DIM_Date[Date] <= DATE(2021,1,1),
-			    FACT_Employees[Hire Date] <= DATE(2021,1,1),
-			    FACT_Employees[Exit Date] > DATE(2021,1,1) || ISBLANK(FACT_Employees[Exit Date])
-			)
-		formatString: 0
-		displayFolder: Employees
-		lineageTag: 2e8819ea-9dcc-4b4d-ba14-b1de13699187
-
-	measure 'Employees Exit in 2021' =
+			// VAR ReplaceBlanks = -- replace blank with 0 when no employees have left
+			//     IF(
+			//         ISBLANK(EmployeesLeft),
+			//         0,
+			//         EmployeesLeft
+			//     )
 			
-			CALCULATE(
-			    [Old_Number of Employees],
-			    FACT_Employees[Exit Date] > DATE(2021,1,1),
-			    FACT_Employees[Exit Date] <= DATE(2021,12,31)
-			)
+			// RETURN ReplaceBlanks
 		formatString: 0
 		displayFolder: Employees
 		lineageTag: 88d23454-98be-4d4c-9b1b-92102a2afc22
@@ -50,7 +41,7 @@ table Measure
 			
 			VAR Turnover =
 			    DIVIDE(
-			        [Employees Left in Period],
+			        [Employee Departures],
 			        AvgEmp
 			    )
 			    
@@ -61,149 +52,99 @@ table Measure
 		displayFolder: Retention & Turnover
 		lineageTag: 5e89b593-65a7-4be1-b5d4-b44e7726b90d
 
-	measure 'Employees End of 2021' =
+	measure 'Employees Beginning of Period' =
 			
-			CALCULATE(
-			    [Old_Number of Employees],
-			    FACT_Employees[Hire Date] <= DATE(2021,12,31),
-			    FACT_Employees[Exit Date] > DATE(2021,12,31) || ISBLANK(FACT_Employees[Exit Date])
-			)
-		formatString: 0
-		displayFolder: Employees
-		lineageTag: cda9eb9e-d119-479c-b70c-7fe1e57c605c
-
-	measure 'Employees Beginning of Period' = ```
+			// VAR MinDate = MIN(DIM_Date[Date])
+			// VAR NoEmp =
+			//     CALCULATE(
+			//         [No of Employees],
+			//         ALL(DIM_Date),
+			//         FACT_Employees[Hire Date] <= MinDate,
+			//         FACT_Employees[Exit Date] > MinDate || ISBLANK(FACT_Employees[Exit Date])
+			//     )
+			// VAR ReplaceBlanks =
+			//     IF(
+			//         ISBLANK(NoEmp),
+			//         0,
+			//         NoEmp
+			//     )
+			// RETURN
+			//    ReplaceBlanks
 			
 			VAR MinDate = MIN(DIM_Date[Date])
-			VAR NoEmp =
-			    CALCULATE(
-			        [Old_Number of Employees]
-			        ,FACT_Employees[Hire Date] <= MinDate
-			        ,FACT_Employees[Exit Date] > MinDate || ISBLANK(FACT_Employees[Exit Date])
-			        ,USERELATIONSHIP(
-			            FACT_Employees[Exit Date],
-			            DIM_Date[Date]
-			        )
-			        ,ALL(DIM_Date) -- without it the earliest hire or exit dates would lie within the period, but we need to check hire date before and exit date after (row 4-5) and compare to the earliest date of the period MIN(DIM_Date[Date]).
-			    )
-			VAR ReplaceBlanks =
-			    IF(
-			        ISBLANK(NoEmp),
-			        0,
-			        NoEmp
-			    )
 			RETURN
-			   ReplaceBlanks 
-			```
+			    CALCULATE(
+			        [No of Employees],
+			        ALL(DIM_Date),
+			        FACT_Employees[Hire Date] <= MinDate,
+			        FACT_Employees[Exit Date] > MinDate || ISBLANK(FACT_Employees[Exit Date])
+			    )
 		formatString: 0
 		displayFolder: Employees
 		lineageTag: 42e55a5e-3d19-4d37-ae08-a0139585a1a2
 
 	measure 'Employees End of Period' = ```
 			
+			// VAR MaxDate = MAX(DIM_Date[Date])
+			// VAR NoEmp =
+			//     CALCULATE(
+			//         [No of Employees],
+			//         FACT_Employees[Hire Date] <= MaxDate,
+			//         FACT_Employees[Exit Date] > MaxDate || ISBLANK(FACT_Employees[Exit Date]),
+			//         ALL(DIM_Date)
+			//     )
+			// VAR ReplaceBlanks =
+			//     IF(
+			//         ISBLANK(NoEmp),
+			//         0,
+			//         NoEmp
+			//     )
+			// RETURN
+			//    ReplaceBlanks 
 			VAR MaxDate = MAX(DIM_Date[Date])
-			VAR NoEmp =
+			RETURN
 			    CALCULATE(
-			        [Old_Number of Employees],
+			        [No of Employees],
 			        FACT_Employees[Hire Date] <= MaxDate,
 			        FACT_Employees[Exit Date] > MaxDate || ISBLANK(FACT_Employees[Exit Date]),
-			        USERELATIONSHIP(
-			            FACT_Employees[Exit Date],
-			            DIM_Date[Date]
-			        ), 
-			        ALL(DIM_Date) -- without it the earliest hire or exit dates would lie within the period, but we need to check hire date before and exit date after (row 4-5) and compare to the earliest date of the period MIN(DIM_Date[Date]).
+			        ALL(DIM_Date)
 			    )
-			VAR ReplaceBlanks =
-			    IF(
-			        ISBLANK(NoEmp),
-			        0,
-			        NoEmp
-			    )
-			RETURN
-			   ReplaceBlanks 
+			
 			```
 		formatString: 0
 		displayFolder: Employees
 		lineageTag: c95385de-64e1-4162-80a4-4632f6c92158
 
-	measure 'Employees Left in Period' =
-			
-			VAR EmployeesLeft =
-			    CALCULATE(
-			        [Old_Number of Employees],
-			        FACT_Employees[Exit Date] > MIN(DIM_Date[Date]),
-			        FACT_Employees[Exit Date] <= MAX(DIM_Date[Date]),
-			        USERELATIONSHIP(
-			            FACT_Employees[Exit Date],
-			            DIM_Date[Date]
-			        )
-			        --,ALLSELECTED(DIM_Date)
-			    )
-			
-			VAR ReplaceBlanks = -- replace blank with 0 when no employees have left
-			    IF(
-			        ISBLANK(EmployeesLeft),
-			        0,
-			        EmployeesLeft
-			    )
-			
-			RETURN ReplaceBlanks
-		formatString: 0
-		displayFolder: Employees
-		lineageTag: 30c0ba20-83fd-4c64-8665-8b229ec35910
-
 	measure 'Average Annual Salary' = ```
 			
-			// CALCULATE(
-			//     AVERAGE(FACT_Employees[Annual Salary]),
-			//     ISBLANK(FACT_Employees[Exit Date])
-			// )
-			--AVERAGE(FACT_Employees[Annual Salary])
-			
 			VAR MaxDate = MAX(DIM_Date[Date])
-			VAR AverageSalaryWorkingEmployees =
+			VAR AverageSalary =
 			    CALCULATE(
 			        AVERAGE(FACT_Employees[Annual Salary]),
 			        FACT_Employees[Hire Date] <= MaxDate,
 			        FACT_Employees[Exit Date] > MaxDate || ISBLANK(FACT_Employees[Exit Date]),
-			        USERELATIONSHIP(
-			            FACT_Employees[Exit Date],
-			            DIM_Date[Date]
-			        ), 
-			        ALL(DIM_Date) -- without it the earliest hire or exit dates would lie within the period, but we need to check hire date before and exit date after (row 4-5) and compare to the earliest date of the period MIN(DIM_Date[Date]).
+			        ALL(DIM_Date)
 			    )
-			RETURN AverageSalaryWorkingEmployees
+			RETURN AverageSalary
 			
 			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
 		displayFolder: Salary
 		lineageTag: 85ef87ae-7699-4c64-8e08-5c4df9d38372
 
-		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"DIM_Job Title","TableItemName":"Job Title (clusters)","ObjectType":4},"LinkType":"UsedInGroup"}]
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Median Annual Salary' = ```
-			
-			// CALCULATE(
-			//     MEDIAN(FACT_Employees[Annual Salary]),
-			//     ISBLANK(FACT_Employees[Exit Date])
-			// )
-			--MEDIAN(FACT_Employees[Annual Salary])
+	measure 'Median Annual Salary' =
 			
 			VAR MaxDate = MAX(DIM_Date[Date])
-			VAR MedianSalaryWorkingEmployees =
+			VAR MedianSalary =
 			    CALCULATE(
 			        MEDIAN(FACT_Employees[Annual Salary]),
 			        FACT_Employees[Hire Date] <= MaxDate,
 			        FACT_Employees[Exit Date] > MaxDate || ISBLANK(FACT_Employees[Exit Date]),
-			        USERELATIONSHIP(
-			            FACT_Employees[Exit Date],
-			            DIM_Date[Date]
-			        ), 
-			        ALL(DIM_Date) -- without it the earliest hire or exit dates would lie within the period, but we need to check hire date before and exit date after (row 4-5) and compare to the earliest date of the period MIN(DIM_Date[Date]).
+			        ALL(DIM_Date)
 			    )
-			RETURN MedianSalaryWorkingEmployees
-			```
+			RETURN MedianSalary
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: Salary
 		lineageTag: 13a9887b-99db-460a-a3d2-9ebb1614745d
@@ -213,20 +154,13 @@ table Measure
 			VAR Ethnicity = "Asian"
 			VAR MeasureAsian =
 			    CALCULATE(
-			        --[Old_Working Employees],
 			        [Employees End of Period],
 			        DIM_Ehtnicity[Ethnicity] = Ethnicity
-			    )
-			VAR AllEthnicities =
-			    CALCULATE(
-			        --[Old_Working Employees],
-			        [Employees End of Period],
-			        ALLSELECTED(DIM_Ehtnicity)
 			    )
 			VAR ResultPct =
 			    DIVIDE(
 			        MeasureAsian,
-			        AllEthnicities
+			        [Current Employees All Ethniticities]
 			    )
 			VAR CheckSlicerSelection =
 			    IF(
@@ -244,25 +178,19 @@ table Measure
 			VAR Ethnicity = "Caucasian"
 			VAR MeasureCaucasian =
 			    CALCULATE(
-			        --[Old_Working Employees],
 			        [Employees End of Period],
 			        DIM_Ehtnicity[Ethnicity] = Ethnicity
-			    )
-			VAR AllEthnicities =
-			    CALCULATE(
-			        --[Old_Working Employees],
-			        [Employees End of Period],
-			        ALLSELECTED(DIM_Ehtnicity)
 			    )
 			VAR ResultPct =
 			    DIVIDE(
 			        MeasureCaucasian,
-			        AllEthnicities
+			        [Current Employees All Ethniticities]
 			    )
 			VAR CheckSlicerSelection =
 			    IF(
 			        Ethnicity IN VALUES(DIM_Ehtnicity[Ethnicity]),
-			        ResultPct)
+			        ResultPct
+			    )
 			RETURN
 			    CheckSlicerSelection
 		formatString: 0.00%;-0.00%;0.00%
@@ -274,25 +202,19 @@ table Measure
 			VAR Ethnicity = "Latino"
 			VAR MeasureLatino =
 			    CALCULATE(
-			        --[Old_Working Employees],
 			        [Employees End of Period],
 			        DIM_Ehtnicity[Ethnicity] = Ethnicity
-			    )
-			VAR AllEthnicities =
-			    CALCULATE(
-			        --[Old_Working Employees],
-			        [Employees End of Period],
-			        ALLSELECTED(DIM_Ehtnicity)
 			    )
 			VAR ResultPct =
 			    DIVIDE(
 			        MeasureLatino,
-			        AllEthnicities
+			        [Current Employees All Ethniticities]
 			    )
 			VAR CheckSlicerSelection =
 			    IF(
 			        Ethnicity IN VALUES(DIM_Ehtnicity[Ethnicity]),
-			        ResultPct)
+			        ResultPct
+			    )
 			RETURN
 			    CheckSlicerSelection
 		formatString: 0.00%;-0.00%;0.00%
@@ -304,20 +226,13 @@ table Measure
 			VAR Ethnicity = "Black"
 			VAR MeasureBlack =
 			    CALCULATE(
-			        --[Old_Working Employees],
 			        [Employees End of Period],
 			        DIM_Ehtnicity[Ethnicity] = Ethnicity
-			    )
-			VAR AllEthnicities =
-			    CALCULATE(
-			        --[Old_Working Employees],
-			        [Employees End of Period],
-			        ALLSELECTED(DIM_Ehtnicity)
 			    )
 			VAR ResultPct =
 			    DIVIDE(
 			        MeasureBlack,
-			        AllEthnicities
+			        [Current Employees All Ethniticities]
 			    )
 			VAR CheckSlicerSelection =
 			    IF(
@@ -336,20 +251,13 @@ table Measure
 			VAR Country = "United States"
 			VAR MeasureUSA =
 			    CALCULATE(
-			        --[Old_Working Employees],
 			        [Employees End of Period],
 			        DIM_City[Country] = Country
-			    )
-			VAR AllCountries =
-			    CALCULATE(
-			        --[Old_Working Employees],
-			        [Employees End of Period],
-			        ALLSELECTED(DIM_City)
 			    )
 			VAR ResultPct =
 			    DIVIDE(
 			        MeasureUSA,
-			        AllCountries
+			        [Current Employees All Countries]
 			    )
 			VAR CheckSlicerSelection =
 			    IF(
@@ -372,16 +280,10 @@ table Measure
 			        [Employees End of Period],
 			        DIM_City[Country] = Country
 			    )
-			VAR AllCountries =
-			    CALCULATE(
-			        --[Old_Working Employees],
-			        [Employees End of Period],
-			        ALLSELECTED(DIM_City)
-			    )
 			VAR ResultPct =
 			    DIVIDE(
 			        MeasureChina,
-			        AllCountries
+			        [Current Employees All Countries]
 			    )
 			VAR CheckSlicerSelection =
 			    IF(
@@ -400,20 +302,13 @@ table Measure
 			VAR Country = "Brazil"
 			VAR MeasureBrazil =
 			    CALCULATE(
-			        --[Old_Working Employees],
 			        [Employees End of Period],
 			        DIM_City[Country] = Country
-			    )
-			VAR AllCountries =
-			    CALCULATE(
-			        --[Old_Working Employees],
-			        [Employees End of Period],
-			        ALLSELECTED(DIM_City)
 			    )
 			VAR ResultPct =
 			    DIVIDE(
 			        MeasureBrazil,
-			        AllCountries
+			        [Current Employees All Countries]
 			    )
 			VAR CheckSlicerSelection =
 			    IF(
@@ -507,364 +402,154 @@ table Measure
 		displayFolder: Gender
 		lineageTag: 329de0d2-052a-4f2f-b379-57aea9fe981b
 
-	measure 'Retention Rate' =
+	measure 'Retention Rate' = ```
+			
+			// IF(
+			//     [Turnover Rate] > 1, 0,
+			//     CALCULATE(1 - [Turnover Rate])
+			// )
 			
 			SWITCH(
 			    TRUE(),
-			    [Turnover Rate] > 1, 0, -- set retention rate to 0 when turnover > 1
+			    [Employees Beginning of Period] + [Employees End of Period] = 0, BLANK(),
+			    [Turnover Rate] > 1, 0,
 			    CALCULATE(1 - [Turnover Rate])
 			)
+			
+			```
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: Retention & Turnover
 		lineageTag: e46db803-7be0-44fb-a910-9eee91c0a9d5
 
-		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"DIM_Job Title","TableItemName":"Job Title (clusters)","ObjectType":4},"LinkType":"UsedInGroup"}]
-
 	measure 'Employees % <30' =
 			
-			VAR AgeGroup = "<30"
-			VAR AllEmployees =
+			VAR AgeMetric =
 			    CALCULATE(
-			        --[Old_Working Employees],
-			        [Employees End of Period],
-			        ALLSELECTED('DIM_Age Group')
-			    )
-			VAR AgeGroupMeasure =
-			    CALCULATE(
-			        --[Old_Working Employees],
 			        [Employees End of Period],
 			        'DIM_Age Group'[Age Group] = "<30"
 			    )
-			VAR ResultPct =
-			    DIVIDE(
-			        AgeGroupMeasure,
-			        AllEmployees
-			    )
-			VAR CheckSlicerSelection =
-			    IF(
-			        AgeGroup IN VALUES('DIM_Age Group'[Age Group]),
-			        ResultPct,
-			        BLANK()
-			    )
 			RETURN
-			    CheckSlicerSelection
+			    DIVIDE(
+			        AgeMetric,
+			        [Current Employees All Ages]
+			    )
 		formatString: 0%;-0%;0%
 		displayFolder: Age Group
 		lineageTag: 7d741e14-622c-4618-9773-3d866ca42a19
 
 	measure 'Employees % 30_39' =
 			
-			VAR AgeGroup = "30-39"
-			VAR AllEmployees =
+			VAR AgeMetric =
 			    CALCULATE(
-			        --[Old_Working Employees],
-			        [Employees End of Period],
-			        ALLSELECTED('DIM_Age Group')
-			    )
-			VAR AgeGroupMeasure =
-			    CALCULATE(
-			        --[Old_Working Employees],
 			        [Employees End of Period],
 			        'DIM_Age Group'[Age Group] = "30-39"
 			    )
-			VAR ResultPct =
-			    DIVIDE(
-			        AgeGroupMeasure,
-			        AllEmployees
-			    )
-			VAR CheckSlicerSelection =
-			    IF(
-			        AgeGroup IN VALUES('DIM_Age Group'[Age Group]),
-			        ResultPct,
-			        BLANK()
-			    )
 			RETURN
-			    CheckSlicerSelection
+			    DIVIDE(
+			        AgeMetric,
+			        [Current Employees All Ages]
+			    )
 		formatString: 0%;-0%;0%
 		displayFolder: Age Group
 		lineageTag: e23cc7d8-d553-4a42-9fe6-cb659b87d0bc
 
 	measure 'Employees % 40_49' =
 			
-			VAR AgeGroup = "40-49"
-			VAR AllEmployees =
+			VAR AgeMetric =
 			    CALCULATE(
-			        --[Old_Working Employees],
-			        [Employees End of Period],
-			        ALLSELECTED('DIM_Age Group')
-			    )
-			VAR AgeGroupMeasure =
-			    CALCULATE(
-			        --[Old_Working Employees],
 			        [Employees End of Period],
 			        'DIM_Age Group'[Age Group] = "40-49"
 			    )
-			VAR ResultPct =
-			    DIVIDE(
-			        AgeGroupMeasure,
-			        AllEmployees
-			    )
-			VAR CheckSlicerSelection =
-			    IF(
-			        AgeGroup IN VALUES('DIM_Age Group'[Age Group]),
-			        ResultPct,
-			        BLANK()
-			    )
 			RETURN
-			    CheckSlicerSelection
+			    DIVIDE(
+			        AgeMetric,
+			        [Current Employees All Ages]
+			    )
 		formatString: 0%;-0%;0%
 		displayFolder: Age Group
 		lineageTag: 63eea4b9-fbb2-40a8-a8e3-ee36f5625331
 
 	measure 'Employees % 50_59' =
 			
-			VAR AgeGroup = "50-59"
-			VAR AllEmployees =
+			VAR AgeMetric =
 			    CALCULATE(
-			        --[Old_Working Employees],
-			        [Employees End of Period],
-			        ALLSELECTED('DIM_Age Group')
-			    )
-			VAR AgeGroupMeasure =
-			    CALCULATE(
-			        --[Old_Working Employees],
 			        [Employees End of Period],
 			        'DIM_Age Group'[Age Group] = "50-59"
 			    )
-			VAR ResultPct =
-			    DIVIDE(
-			        AgeGroupMeasure,
-			        AllEmployees
-			    )
-			VAR CheckSlicerSelection =
-			    IF(
-			        AgeGroup IN VALUES('DIM_Age Group'[Age Group]),
-			        ResultPct,
-			        BLANK()
-			    )
 			RETURN
-			    CheckSlicerSelection
+			    DIVIDE(
+			        AgeMetric,
+			        [Current Employees All Ages]
+			    )
 		formatString: 0%;-0%;0%
 		displayFolder: Age Group
 		lineageTag: ccf4a5f6-eb06-45b3-9f0e-5ab63e6ebb67
 
 	measure 'Employees % >60' =
 			
-			VAR AgeGroup = ">60"
-			VAR AllEmployees =
+			VAR AgeMetric =
 			    CALCULATE(
-			        --[Old_Working Employees],
-			        [Employees End of Period],
-			        ALLSELECTED('DIM_Age Group')
-			    )
-			VAR AgeGroupMeasure =
-			    CALCULATE(
-			        --[Old_Working Employees],
 			        [Employees End of Period],
 			        'DIM_Age Group'[Age Group] = ">60"
 			    )
-			VAR ResultPct =
-			    DIVIDE(
-			        AgeGroupMeasure,
-			        AllEmployees
-			    )
-			VAR CheckSlicerSelection =
-			    IF(
-			        AgeGroup IN VALUES('DIM_Age Group'[Age Group]),
-			        ResultPct,
-			        BLANK()
-			    )
 			RETURN
-			    CheckSlicerSelection
+			    DIVIDE(
+			        AgeMetric,
+			        [Current Employees All Ages]
+			    )
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: Age Group
 		lineageTag: bf1bd1b7-4566-46b0-b746-a994d5d87223
 
-	measure MaxYAxis_Scatter = ```
+	measure ExtendLowerX = ```
 			
-			VAR SelectedParameter = 
-			    SELECTEDVALUE('Area_Resource Level'[Fields])
-			VAR RR_JobTitle_Groups =
-			    SUMMARIZECOLUMNS(
-			        'DIM_Job Title'[Job Title],
-			        "Average Annual Salary", [Average Annual Salary]
-			    )
-			VAR RR_JobLevel_Groups =
-			    SUMMARIZECOLUMNS(
-			        'DIM_Job Title'[Job Level],
-			        "Average Annual Salary", [Average Annual Salary]
-			    )
-			VAR RR_Deparment_Groups =
-			    SUMMARIZECOLUMNS(
-			        DIM_Department[Department],
-			        "Average Annual Salary", [Average Annual Salary]
-			    )
-			VAR RR_BusinessUnit_Groups =
-			    SUMMARIZECOLUMNS(
-			        'DIM_Business Unit'[Business Unit],
-			        "Average Annual Salary", [Average Annual Salary]
-			    )
-			VAR SwitchSlicer =
-			    SWITCH(
-			        TRUE(),
-			        SelectedParameter = "'DIM_Job Title'[Job Title]", 
-			                    CALCULATE(
-			                        MAXX(
-			                            RR_JobTitle_Groups,
-			                            [Average Annual Salary]
-			                        )
-			                    ),
-			        SelectedParameter = "'DIM_Job Title'[Job Level]", 
-			                    CALCULATE(
-			                        MAXX(
-			                            RR_JobLevel_Groups,
-			                            [Average Annual Salary]
-			                        )
-			                    ),
-			        SelectedParameter = "'DIM_Department'[Department]", 
-			                    CALCULATE(
-			                        MAXX(
-			                            RR_Deparment_Groups,
-			                            [Average Annual Salary]
-			                        )
-			                    ),
-			        SelectedParameter = "'DIM_Business Unit'[Business Unit]", 
-			                    CALCULATE(
-			                        MAXX(
-			                            RR_BusinessUnit_Groups,
-			                            [Average Annual Salary]
-			                        )
-			                    )
-			    )
-			VAR FinalValue = 
-			    SwitchSlicer + 15000
-			RETURN
-			    FinalValue
-			
-			```
-		displayFolder: Correlation Scatterplot
-		lineageTag: 6acde4d5-9658-42bd-a623-05d95e1eb345
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure ExtendLimitLowerX = ```
-			
-			VAR ExtendLimit = -1500
-			VAR SelectedParameter = SELECTEDVALUE('Area_Resource Level'[Fields])
+			VAR ExtendLimit = 0.95
+			VAR SelectedLevel = MAX('Area Level'[Order])
 			VAR MinValue =
 			    SWITCH(
-			        TRUE(),
-			        SelectedParameter = "'DIM_Job Title'[Job Title]",
-			            VAR SalaryGroup =
-			            SUMMARIZECOLUMNS(
-			                'DIM_Job Title'[Job Title],
-			                "Average Annual Salary", [Average Annual Salary Exit]
-			            )
-			            VAR CalcMinValue =
-			                CALCULATE(
-			                    MINX(
-			                        SalaryGroup,
-			                        [Average Annual Salary Exit]
-			                    )
-			                )
-			            RETURN CalcMinValue,
-			        SelectedParameter = "'DIM_Job Title'[Job Level]", 
-			            VAR SalaryGroup =
-			            SUMMARIZECOLUMNS(
-			                'DIM_Job Title'[Job Level],
-			                "Average Annual Salary", [Average Annual Salary Exit]
-			            )
-			            VAR CalcMinValue =
-			                CALCULATE(
-			                    MINX(
-			                        SalaryGroup,
-			                        [Average Annual Salary Exit]
-			                    )
-			                )
-			            RETURN CalcMinValue,
-			        SelectedParameter = "'DIM_Department'[Department]", 
-			            VAR SalaryGroup =
-			            SUMMARIZECOLUMNS(
-			                'DIM_Department'[Department],
-			                "Average Annual Salary", [Average Annual Salary Exit]
-			            )
-			            VAR CalcMinValue =
-			                CALCULATE(
-			                    MINX(
-			                        SalaryGroup,
-			                        [Average Annual Salary Exit]
-			                    )
-			                )
-			            RETURN CalcMinValue,
-			        --SelectedParameter = "'DIM_Business Unit'[Business Unit]", 
-			            VAR SalaryGroup =
-			            SUMMARIZECOLUMNS(
-			                'DIM_Business Unit'[Business Unit],
-			                "Average Annual Salary", [Average Annual Salary Exit]
-			            )
-			            VAR CalcMinValue =
-			                CALCULATE(
-			                    MINX(
-			                        SalaryGroup,
-			                        [Average Annual Salary Exit]
-			                    )
-			                )
-			            RETURN CalcMinValue
+			        SelectedLevel,
+			
+			        3,
+			            MINX(
+			                ALLSELECTED( 'DIM_Job Title'[Job Title] ),
+			                [Average Annual Salary Exit]
+			            ),
+			
+			        2, 
+			            MINX(
+			                ALLSELECTED( 'DIM_Job Title'[Job Level] ),
+			                [Average Annual Salary Exit]
+			            ),
+			
+			        1, 
+			            MINX(
+			                ALLSELECTED( 'DIM_Department'[Department] ),
+			                [Average Annual Salary Exit]
+			            ),
+			
+			        -- Business Unit
+			        MINX(
+			            ALLSELECTED( 'DIM_Business Unit'[Business Unit] ),
+			            [Average Annual Salary Exit]
+			        )
 			    )
-			VAR FinalValue = MinValue + ExtendLimit 
+			VAR FinalValue = --MinValue + ExtendLimit 
+			    MinValue*ExtendLimit
 			RETURN
 			    FinalValue
-			
 			```
 		displayFolder: Correlation Scatterplot
 		lineageTag: 5d793527-5fb1-4952-b749-9994e1763377
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure 'Average Annual Salary Exit' = ```
+	measure 'Average Annual Salary Exit' =
 			
-			VAR SalaryMeasure =
-			    CALCULATE(
-			        AVERAGE(FACT_Employees[Annual Salary]),
-			        USERELATIONSHIP(
-			            FACT_Employees[Exit Date],
-			            DIM_Date[Date]
-			        )
+			CALCULATE(
+			    AVERAGE(FACT_Employees[Annual Salary]),
+			    USERELATIONSHIP(
+			        FACT_Employees[Exit Date],
+			        DIM_Date[Date]
 			    )
-			
-			VAR SelectedArea = SELECTEDVALUE('Area_Resource Level'[Area_Resource Level])
-			
-			VAR SwitchAreaLevel =
-			    SWITCH(
-			        TRUE(),
-			        SelectedArea = "Business Unit", 
-			                IF(
-			                    HASONEVALUE('DIM_Business Unit'[Business Unit]),
-			                    SalaryMeasure,
-			                    BLANK()
-			                ),
-			        SelectedArea = "Department", 
-			                IF(
-			                    HASONEVALUE(DIM_Department[Department]),
-			                    SalaryMeasure,
-			                    BLANK()
-			                ),
-			        SelectedArea = "Job Level", 
-			                IF(
-			                    HASONEVALUE('DIM_Job Title'[Job Level]),
-			                    SalaryMeasure,
-			                    BLANK()
-			                ),
-			        SelectedArea = "Job Title", 
-			                IF(
-			                    HASONEVALUE('DIM_Job Title'[Job Title]),
-			                    SalaryMeasure,
-			                    BLANK()
-			                )
-			    )
-			
-			RETURN SalaryMeasure
-			```
+			)
 		formatString: \$#,0;(\$#,0);\$#,0
 		displayFolder: Salary
 		lineageTag: c39dbc9e-236e-47fc-9ed6-efb900b0af55
@@ -911,14 +596,14 @@ table Measure
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Employees Left Growth %' = ```
+	measure 'Employee Departures Growth %' = ```
 			
 			
 			IF(
 			    HASONEVALUE(DIM_Date[Year]),  
 			    VAR PreviousYearExit =
 			        CALCULATE(
-			            [Employees Left in Period],
+			            [Employee Departures],
 			            PREVIOUSYEAR(DIM_Date[Date])
 			            // DATEADD(
 			            //     DIM_Date[Date],
@@ -928,7 +613,7 @@ table Measure
 			        )
 			    VAR ResultPct =   
 			        DIVIDE(
-			            [Employees Left in Period],
+			            [Employee Departures],
 			            PreviousYearExit
 			        ) - 1
 			    RETURN ResultPct,
@@ -940,88 +625,22 @@ table Measure
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Icon Turnover Growth' = ```
-			
-			VAR Mstatus = 
-			    SWITCH(
-			        TRUE(),
-			        [Turnover Growth] < 0, "Positive Down",
-			        [Turnover Growth] > 0, "Negative Up",
-			        BLANK()
-			    )
-			
-			VAR Image = 
-			    LOOKUPVALUE(
-			        'Icon Growth %'[Img],
-			        'Icon Growth %'[Status],
-			        Mstatus
-			    )
-			
-			RETURN Image
-			```
-		displayFolder: Retention & Turnover
-		lineageTag: bfaaa49b-8fe3-4b38-aa22-7a13cb9a1131
-
-	measure 'Icon Retention Rate Growth' = ```
-			
-			VAR Mstatus = 
-			    SWITCH(
-			        TRUE(),
-			        [Retention Rate Growth] > 0, "Positive Up",
-			        [Retention Rate Growth] < 0, "Negative Down",
-			        BLANK()
-			    )
-			
-			VAR Image = 
-			    LOOKUPVALUE(
-			        'Icon Growth %'[Img],
-			        'Icon Growth %'[Status],
-			        Mstatus
-			    )
-			
-			RETURN Image
-			```
-		displayFolder: Retention & Turnover
-		lineageTag: 543f031c-f19c-4d4c-b273-7d65d6c7af73
-
-	measure 'Icon Employees Left Growth' = ```
-			
-			VAR Mstatus = 
-			    SWITCH(
-			        TRUE(),
-			        [Employees Left Growth %] < 0, "Positive Down",
-			        [Employees Left Growth %] > 0, "Negative Up",
-			        BLANK()
-			    )
-			
-			VAR Image = 
-			    LOOKUPVALUE(
-			        'Icon Growth %'[Img],
-			        'Icon Growth %'[Status],
-			        Mstatus
-			    )
-			
-			RETURN Image
-			```
-		displayFolder: Retention & Turnover
-		lineageTag: 31b5f717-6673-44e3-8712-2483a7f20fd3
-
 	measure 'Format Turnover Growth' =
 			
 			IF(
-			    ISBLANK([Turnover Growth]),
-			    --"from " & YEAR(MIN(DIM_Date[Date])) & " to " & YEAR(MAX(DIM_Date[Date])),
-			    YEAR(MIN(DIM_Date[Date])) & " - " & YEAR(MAX(DIM_Date[Date])),
-			    FORMAT([Turnover Growth], "+0.00;-0.00")
+			    --ISBLANK([Turnover Growth]),
+			    HASONEVALUE(DIM_Date[Year]),
+			    FORMAT([Turnover Growth], "▲ +0.00;▼ -0.00; 0"),
+			    YEAR(MIN(DIM_Date[Date])) & " - " & YEAR(MAX(DIM_Date[Date]))
 			)
 		displayFolder: Retention & Turnover
 		lineageTag: db129989-6150-495e-9f66-100bb936391c
 
-	measure 'Format Add Label' =
+	measure 'Format Additional Label' =
 			
 			IF(
 			    HASONEVALUE(DIM_Date[Year]),
-			    "compared to " & SELECTEDVALUE(DIM_Date[Year]) - 1,
+			    "versus " & SELECTEDVALUE(DIM_Date[Year]) - 1,
 			    BLANK()
 			)
 		displayFolder: Retention & Turnover
@@ -1030,302 +649,856 @@ table Measure
 	measure 'Format Retention Growth' =
 			
 			IF(
-			    ISBLANK([Retention Rate Growth]),
-			    --"from " & YEAR(MIN(DIM_Date[Date])) & " to " & YEAR(MAX(DIM_Date[Date])),
-			    YEAR(MIN(DIM_Date[Date])) & " - " & YEAR(MAX(DIM_Date[Date])),
-			    FORMAT([Retention Rate Growth], "+0.00;-0.00")
+			    HASONEVALUE(DIM_Date[Year]),
+			    FORMAT([Retention Rate Growth], "▲ +0.00;▼ -0.00; 0"),
+			    YEAR(MIN(DIM_Date[Date])) & " - " & YEAR(MAX(DIM_Date[Date]))
 			)
 		displayFolder: Retention & Turnover
 		lineageTag: 9010856c-2596-4fc0-8625-38963a49cd88
 
-	measure 'Format Employees Left Growth %' =
+	measure 'Format Employee Departures Growth %' =
 			
 			IF(
-			    ISBLANK([Employees Left Growth %]),
-			    --"from " & YEAR(MIN(DIM_Date[Date])) & " to " & YEAR(MAX(DIM_Date[Date])),
-			    YEAR(MIN(DIM_Date[Date])) & " - " & YEAR(MAX(DIM_Date[Date])),
-			    FORMAT([Employees Left Growth %], "+0.0%;-0.0%")
+			    HASONEVALUE(DIM_Date[Year]),
+			    FORMAT([Employee Departures Growth %], "▲ +0.00;▼ -0.00; 0"),
+			    YEAR(MIN(DIM_Date[Date])) & " - " & YEAR(MAX(DIM_Date[Date]))
 			)
 		displayFolder: Retention & Turnover
 		lineageTag: fa31971d-4681-42cf-9e2a-a8dad3d2ec86
 
-	measure 'Turnover Label' =
+	measure ExtendUpperX = ```
 			
-			VAR SelectedYear = SELECTEDVALUE(DIM_Date[Year])
-			--VAR CurrentYear = MAX(DIM_Date[Year])
-			VAR CurrentYear = YEAR(MAX(FACT_Employees[Hire Date]))
-			VAR DisplayLabel =
-			    IF(
-			        CurrentYear = SelectedYear || CurrentYear = SelectedYear - 1,
-			        [Turnover Rate],
-			        BLANK()
-			    )
-			RETURN DisplayLabel
-		formatString: 0.00%;-0.00%;0.00%
-		displayFolder: Retention & Turnover
-		lineageTag: 8be60a77-8444-4b35-9a78-98eb3267e684
-
-	measure ExtendLimitUpperX = ```
-			
-			VAR ExtendLimit = 1000
-			VAR SelectedParameter = SELECTEDVALUE('Area_Resource Level'[Fields])
+			--VAR ExtendLimit = 1000
+			VAR ExtendLimit = 1.02
+			VAR SelectedLevel = MAX('Area Level'[Order])
 			VAR MaxValue =
 			    SWITCH(
-			        TRUE(),
-			        SelectedParameter = "'DIM_Job Title'[Job Title]",
-			            VAR SalaryGroup =
-			            SUMMARIZECOLUMNS(
-			                'DIM_Job Title'[Job Title],
-			                "Average Annual Salary", [Average Annual Salary Exit]
-			            )
-			            VAR CalcMaxValue =
-			                CALCULATE(
-			                    MAXX(
-			                        SalaryGroup,
-			                        [Average Annual Salary Exit]
-			                    )
-			                )
-			            RETURN CalcMaxValue,
-			        SelectedParameter = "'DIM_Job Title'[Job Level]", 
-			            VAR SalaryGroup =
-			            SUMMARIZECOLUMNS(
-			                'DIM_Job Title'[Job Level],
-			                "Average Annual Salary", [Average Annual Salary Exit]
-			            )
-			            VAR CalcMaxValue =
-			                CALCULATE(
-			                    MAXX(
-			                        SalaryGroup,
-			                        [Average Annual Salary Exit]
-			                    )
-			                )
-			            RETURN CalcMaxValue,
-			        SelectedParameter = "'DIM_Department'[Department]", 
-			            VAR SalaryGroup =
-			            SUMMARIZECOLUMNS(
-			                'DIM_Department'[Department],
-			                "Average Annual Salary", [Average Annual Salary Exit]
-			            )
-			            VAR CalcMaxValue =
-			                CALCULATE(
-			                    MAXX(
-			                        SalaryGroup,
-			                        [Average Annual Salary Exit]
-			                    )
-			                )
-			            RETURN CalcMaxValue,
-			        --SelectedParameter = "'DIM_Business Unit'[Business Unit]", 
-			            VAR SalaryGroup =
-			            SUMMARIZECOLUMNS(
-			                'DIM_Business Unit'[Business Unit],
-			                "Average Annual Salary", [Average Annual Salary Exit]
-			            )
-			            VAR CalcMaxValue =
-			                CALCULATE(
-			                    MAXX(
-			                        SalaryGroup,
-			                        [Average Annual Salary Exit]
-			                    )
-			                )
-			            RETURN CalcMaxValue
+			        SelectedLevel,
+			
+			        3,
+			            MAXX(
+			                ALLSELECTED( 'DIM_Job Title'[Job Title] ),
+			                [Average Annual Salary Exit]
+			            ),
+			
+			        2, 
+			            MAXX(
+			                ALLSELECTED( 'DIM_Job Title'[Job Level] ),
+			                [Average Annual Salary Exit]
+			            ),
+			
+			        1, 
+			            MAXX(
+			                ALLSELECTED( 'DIM_Department'[Department] ),
+			                [Average Annual Salary Exit]
+			            ),
+			
+			        -- Business Unit
+			        MAXX(
+			            ALLSELECTED( 'DIM_Business Unit'[Business Unit] ),
+			            [Average Annual Salary Exit]
+			        )
 			    )
-			VAR FinalValue = MaxValue + ExtendLimit 
+			VAR FinalValue = --MaxValue + ExtendLimit 
+			    MaxValue*ExtendLimit
 			RETURN
 			    FinalValue
-			
 			```
 		displayFolder: Correlation Scatterplot
 		lineageTag: 450719b2-b319-4ac8-bf46-825a77fe767d
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure ExtendLimitLowerY = ```
+	measure ExtendLowerY = ```
 			
-			VAR ExtendLimit = -0.02
-			VAR SelectedParameter = SELECTEDVALUE('Area_Resource Level'[Fields])
+			--VAR ExtendLimit = -0.02
+			VAR ExtendLimit = 0.99
+			VAR SelectedLevel = MAX('Area Level'[Order])
 			VAR MinValue =
 			    SWITCH(
-			        TRUE(),
-			        SelectedParameter = "'DIM_Job Title'[Job Title]",
-			            VAR RetentionRateGroup =
-			            SUMMARIZECOLUMNS(
-			                'DIM_Job Title'[Job Title],
-			                "Retention Rate", [Retention Rate]
-			            )
-			            VAR CalcMinValue =
-			                CALCULATE(
-			                    MINX(
-			                        RetentionRateGroup,
-			                        [Retention Rate]
-			                    )
-			                )
-			            RETURN CalcMinValue,
-			        SelectedParameter = "'DIM_Job Title'[Job Level]", 
-			            VAR RetentionRateGroup =
-			            SUMMARIZECOLUMNS(
-			                'DIM_Job Title'[Job Level],
-			                "Retention Rate", [Retention Rate]
-			            )
-			            VAR CalcMinValue =
-			                CALCULATE(
-			                    MINX(
-			                        RetentionRateGroup,
-			                        [Retention Rate]
-			                    )
-			                )
-			            RETURN CalcMinValue,
-			        SelectedParameter = "'DIM_Department'[Department]", 
-			            VAR RetentionRateGroup =
-			            SUMMARIZECOLUMNS(
-			                'DIM_Department'[Department],
-			                "Retention Rate", [Retention Rate]
-			            )
-			            VAR CalcMinValue =
-			                CALCULATE(
-			                    MINX(
-			                        RetentionRateGroup,
-			                        [Retention Rate]
-			                    )
-			                )
-			            RETURN CalcMinValue,
-			        --SelectedParameter = "'DIM_Business Unit'[Business Unit]", 
-			            VAR RetentionRateGroup =
-			            SUMMARIZECOLUMNS(
-			                'DIM_Business Unit'[Business Unit],
-			                "Retention Rate", [Retention Rate]
-			            )
-			            VAR CalcMinValue =
-			                CALCULATE(
-			                    MINX(
-			                        RetentionRateGroup,
-			                        [Retention Rate]
-			                    )
-			                )
-			            RETURN CalcMinValue
+			        SelectedLevel,
+			
+			        3,
+			            MINX(
+			                ALLSELECTED( 'DIM_Job Title'[Job Title] ),
+			                [Retention Rate]
+			            ),
+			
+			        2, 
+			            MINX(
+			                ALLSELECTED( 'DIM_Job Title'[Job Level] ),
+			                [Retention Rate]
+			            ),
+			
+			        1, 
+			            MINX(
+			                ALLSELECTED( 'DIM_Department'[Department] ),
+			                [Retention Rate]
+			            ),
+			
+			        -- Business Unit
+			        MINX(
+			            ALLSELECTED( 'DIM_Business Unit'[Business Unit] ),
+			            [Retention Rate]
+			        )
 			    )
-			VAR FinalValue = MinValue + ExtendLimit 
+			VAR FinalValue = --MinValue + ExtendLimit 
+			    MinValue*ExtendLimit
 			RETURN
 			    FinalValue
-			
 			```
 		displayFolder: Correlation Scatterplot
 		lineageTag: e18900a0-b41f-4d5b-bad7-6f87e5b3cb86
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	measure ExtendLimitUpperY = ```
+	measure ExtendUpperY = ```
 			
-			VAR ExtendLimit = 0.02
-			VAR SelectedParameter = SELECTEDVALUE('Area_Resource Level'[Fields])
+			VAR ExtendLimit = 1.02
+			--VAR SelectedParameter = SELECTEDVALUE( 'Area_Resource Level'[Fields] )
+			--VAR SelectedParameter = MAX('Area Level'[Order])
 			VAR MaxValue =
 			    SWITCH(
-			        TRUE(),
-			        SelectedParameter = "'DIM_Job Title'[Job Title]",
-			            VAR RetentionRateGroup =
-			            SUMMARIZECOLUMNS(
-			                'DIM_Job Title'[Job Title],
-			                "Retention Rate", [Retention Rate]
-			            )
-			            VAR CalcMaxValue =
-			                CALCULATE(
-			                    MAXX(
-			                        RetentionRateGroup,
-			                        [Retention Rate]
-			                    )
-			                )
-			            RETURN CalcMaxValue,
-			        SelectedParameter = "'DIM_Job Title'[Job Level]", 
-			            VAR RetentionRateGroup =
-			            SUMMARIZECOLUMNS(
-			                'DIM_Job Title'[Job Level],
-			                "Retention Rate", [Retention Rate]
-			            )
-			            VAR CalcMaxValue =
-			                CALCULATE(
-			                    MAXX(
-			                        RetentionRateGroup,
-			                        [Retention Rate]
-			                    )
-			                )
-			            RETURN CalcMaxValue,
-			        SelectedParameter = "'DIM_Department'[Department]", 
-			            VAR RetentionRateGroup =
-			            SUMMARIZECOLUMNS(
-			                'DIM_Department'[Department],
-			                "Retention Rate", [Retention Rate]
-			            )
-			            VAR CalcMaxValue =
-			                CALCULATE(
-			                    MAXX(
-			                        RetentionRateGroup,
-			                        [Retention Rate]
-			                    )
-			                )
-			            RETURN CalcMaxValue,
-			        --SelectedParameter = "'DIM_Business Unit'[Business Unit]", 
-			            VAR RetentionRateGroup =
-			            SUMMARIZECOLUMNS(
-			                'DIM_Business Unit'[Business Unit],
-			                "Retention Rate", [Retention Rate]
-			            )
-			            VAR CalcMaxValue =
-			                CALCULATE(
-			                    MAXX(
-			                        RetentionRateGroup,
-			                        [Retention Rate]
-			                    )
-			                )
-			            RETURN CalcMaxValue
+			        [Selected Level],
+			
+			        3,
+			            MAXX(
+			                ALLSELECTED( 'DIM_Job Title'[Job Title] ),
+			                [Retention Rate]
+			            ),
+			
+			        2, 
+			            MAXX(
+			                ALLSELECTED( 'DIM_Job Title'[Job Level] ),
+			                [Retention Rate]
+			            ),
+			
+			        1, 
+			            MAXX(
+			                ALLSELECTED( 'DIM_Department'[Department] ),
+			                [Retention Rate]
+			            ),
+			
+			        -- Business Unit
+			        MAXX(
+			            ALLSELECTED( 'DIM_Business Unit'[Business Unit] ),
+			            [Retention Rate]
+			        )
 			    )
-			VAR FinalValue = MaxValue + ExtendLimit 
+			VAR FinalValue = MaxValue*ExtendLimit 
 			RETURN
 			    FinalValue
-			
 			```
 		displayFolder: Correlation Scatterplot
 		lineageTag: 3534a272-41e3-4890-91be-b48f0980806d
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Highest Annual Salary' = ```
+	measure 'Highest Annual Salary' =
 			
 			VAR MaxDate = MAX(DIM_Date[Date])
-			VAR MedianSalaryWorkingEmployees =
+			VAR HighestSalary =
 			    CALCULATE(
 			        MAX(FACT_Employees[Annual Salary]),
 			        FACT_Employees[Hire Date] <= MaxDate,
 			        FACT_Employees[Exit Date] > MaxDate || ISBLANK(FACT_Employees[Exit Date]),
-			        USERELATIONSHIP(
-			            FACT_Employees[Exit Date],
-			            DIM_Date[Date]
-			        ), 
-			        ALL(DIM_Date) -- without it the earliest hire or exit dates would lie within the period, but we need to check hire date before and exit date after (row 4-5) and compare to the earliest date of the period MIN(DIM_Date[Date]).
+			        ALL(DIM_Date)
 			    )
-			RETURN MedianSalaryWorkingEmployees
-			```
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+			RETURN HighestSalary
+		formatString: 0
 		displayFolder: Salary
 		lineageTag: afd10538-2b08-4637-b504-b5668e66c34f
 
-	measure 'Lowest Annual Salary' = ```
+	measure 'Lowest Annual Salary' =
 			
 			VAR MaxDate = MAX(DIM_Date[Date])
-			VAR MedianSalaryWorkingEmployees =
+			VAR LowestSalary =
 			    CALCULATE(
 			        MIN(FACT_Employees[Annual Salary]),
 			        FACT_Employees[Hire Date] <= MaxDate,
 			        FACT_Employees[Exit Date] > MaxDate || ISBLANK(FACT_Employees[Exit Date]),
-			        USERELATIONSHIP(
-			            FACT_Employees[Exit Date],
-			            DIM_Date[Date]
-			        ), 
-			        ALL(DIM_Date) -- without it the earliest hire or exit dates would lie within the period, but we need to check hire date before and exit date after (row 4-5) and compare to the earliest date of the period MIN(DIM_Date[Date]).
+			        ALL(DIM_Date)
 			    )
-			RETURN MedianSalaryWorkingEmployees
-			```
+			RETURN LowestSalary
 		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
 		displayFolder: Salary
 		lineageTag: af5e1bfa-26d7-4f19-ba5b-ba212d10c4eb
+
+	measure 'Format Turnover Growth Color' =
+			
+			IF(
+			    HASONEVALUE(DIM_Date[Year]),
+			    SWITCH(
+			        TRUE(),
+			        [Turnover Growth] > 0, "#8E0F19",
+			        [Turnover Growth] < 0, "#72D39B",
+			        [Turnover Growth] = 0, "#808080"
+			    ),
+			    "#808080"
+			)
+		displayFolder: Retention & Turnover
+		lineageTag: 893afd4d-fecb-450f-9e85-5812cf6a17da
+
+	measure 'Format Retention Growth Color' =
+			
+			IF(
+			    HASONEVALUE(DIM_Date[Year]),
+			    SWITCH(
+			        TRUE(),
+			        [Retention Rate Growth] > 0, "#72D39B",
+			        [Retention Rate Growth] < 0, "#8E0F19",
+			        [Retention Rate Growth] = 0, "#808080"
+			    ),
+			    "#808080"
+			)
+		displayFolder: Retention & Turnover
+		lineageTag: a788b770-79fe-467f-9b21-de3e6ce18b39
+
+	measure 'Format Employee Departures Growth Color' =
+			
+			IF(
+			    HASONEVALUE(DIM_Date[Year]),
+			    SWITCH(
+			        TRUE(),
+			        [Employee Departures Growth %] > 0, "#8E0F19",
+			        [Employee Departures Growth %] < 0, "#72D39B",
+			        [Employee Departures Growth %] = 0, "#808080"
+			    ),
+			    "#808080"
+			)
+		displayFolder: Retention & Turnover
+		lineageTag: b3d0dc5e-8d11-422b-9655-237275a27124
+
+	measure 'Current Employees All Countries' =
+			
+			CALCULATE(
+			    [Employees End of Period],
+			    ALLSELECTED(DIM_City)
+			)
+		formatString: 0
+		displayFolder: Country
+		lineageTag: 5c8d2cc7-ac3b-48f7-9596-311baa26a903
+
+	measure 'Current Employees All Ages' =
+			
+			CALCULATE(
+			    [Employees End of Period],
+			    ALLSELECTED('DIM_Age Group')
+			)
+		formatString: 0
+		displayFolder: Age Group
+		lineageTag: f6756f11-12d0-4504-a930-1419d369f20d
+
+	measure 'Current Employees All Ethniticities' =
+			
+			CALCULATE(
+			    [Employees End of Period],
+			    ALLSELECTED(DIM_Ehtnicity)
+			)
+		formatString: 0
+		displayFolder: Ethnicity
+		lineageTag: 1e63ae92-c3b4-46b0-9dd1-74defec71f0b
+
+	measure Correlation = ```
+			
+			VAR SelectedLevel = SELECTEDVALUE('Area Level'[Fields])
+			
+			VAR Correl =  
+			    ROUND(
+			        SWITCH(
+			            SelectedLevel,
+			            --"'DIM_Job Title'[Job Title]", [Correlation Job Title],
+			            "'DIM_Job Title'[Job Level]", [Correlation Job Role],
+			            "'DIM_Department'[Department]", [Correlation Department],
+			            [Correlation Business Unit]
+			        ),
+			        2
+			    )
+			
+			VAR FormatCorr = "Correlation = " & FORMAT(Correl, "+0.00;-0.00;0")
+			RETURN FormatCorr
+			```
+		displayFolder: Correlation Scatterplot
+		lineageTag: 09453a2e-2060-4d72-8329-2f59fa3ac025
+
+	measure 'Correlation Job Title' = ```
+			
+			VAR Categories =
+			        FILTER(
+			            ADDCOLUMNS(
+			                VALUES('DIM_Job Title'[Job Title]),
+			                "Product", [Average Annual Salary Exit] * [Retention Rate]
+			            ),
+			            NOT(ISBLANK([Product]))
+			        )
+			
+			VAR OverallAvgX =
+			    AVERAGEX(
+			        Categories,
+			        [Average Annual Salary Exit]
+			    )
+			
+			VAR OverallAvgY =
+			    AVERAGEX(
+			        Categories,
+			        [Retention Rate]
+			    )
+			
+			VAR Numerator = 
+			    SUMX(
+			        Categories,
+			        ([Average Annual Salary Exit] - OverallAvgX) * ([Retention Rate] - OverallAvgY)
+			    )
+			
+			VAR Denominator = 
+			    SQRT(
+			        SUMX(Categories, ([Average Annual Salary Exit] - OverallAvgX)^2) *
+			        SUMX(Categories, ([Retention Rate] - OverallAvgY)^2)
+			    )
+			
+			RETURN
+			    DIVIDE(Numerator, Denominator)
+			```
+		displayFolder: Correlation Scatterplot
+		lineageTag: 6bf73e86-397d-40fe-a106-cc13a9cf4345
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Correlation Job Role' = ```
+			
+			VAR Categories =
+			        FILTER(
+			            ADDCOLUMNS(
+			                VALUES('DIM_Job'[Index]),
+			                "Product", [Average Annual Salary Exit] * [Retention Rate]
+			            ),
+			            NOT(ISBLANK([Product]))
+			        )
+			
+			VAR OverallAvgX =
+			    AVERAGEX(
+			        Categories,
+			        [Average Annual Salary Exit]
+			    )
+			
+			VAR OverallAvgY =
+			    AVERAGEX(
+			        Categories,
+			        [Retention Rate]
+			    )
+			
+			VAR Numerator = 
+			    SUMX(
+			        Categories,
+			        ([Average Annual Salary Exit] - OverallAvgX) * ([Retention Rate] - OverallAvgY)
+			    )
+			
+			VAR Denominator = 
+			    SQRT(
+			        SUMX(Categories, ([Average Annual Salary Exit] - OverallAvgX)^2) *
+			        SUMX(Categories, ([Retention Rate] - OverallAvgY)^2)
+			    )
+			
+			RETURN
+			    DIVIDE(Numerator, Denominator)
+			```
+		displayFolder: Correlation Scatterplot
+		lineageTag: a77fbe66-c51f-49f5-abd8-0a9d6454c3b5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Correlation Department' = ```
+			
+			VAR Categories =
+			        FILTER(
+			            ADDCOLUMNS(
+			                VALUES(DIM_Department[Department]),
+			                "Product", [Average Annual Salary Exit] * [Retention Rate]
+			            ),
+			            NOT(ISBLANK([Product]))
+			        )
+			
+			VAR OverallAvgX =
+			    AVERAGEX(
+			        Categories,
+			        [Average Annual Salary Exit]
+			    )
+			
+			VAR OverallAvgY =
+			    AVERAGEX(
+			        Categories,
+			        [Retention Rate]
+			    )
+			
+			VAR Numerator = 
+			    SUMX(
+			        Categories,
+			        ([Average Annual Salary Exit] - OverallAvgX) * ([Retention Rate] - OverallAvgY)
+			    )
+			
+			VAR Denominator = 
+			    SQRT(
+			        SUMX(Categories, ([Average Annual Salary Exit] - OverallAvgX)^2) *
+			        SUMX(Categories, ([Retention Rate] - OverallAvgY)^2)
+			    )
+			
+			RETURN
+			    DIVIDE(Numerator, Denominator)
+			```
+		displayFolder: Correlation Scatterplot
+		lineageTag: daebcffe-1742-4a54-8826-c140bceda1dd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Correlation Business Unit' = ```
+			
+			VAR Categories =
+			        FILTER(
+			            ADDCOLUMNS(
+			                VALUES('DIM_Business Unit'[Business Unit]),
+			                "Product", [Average Annual Salary Exit] * [Retention Rate]
+			            ),
+			            NOT(ISBLANK([Product]))
+			        )
+			
+			VAR OverallAvgX =
+			    AVERAGEX(
+			        Categories,
+			        [Average Annual Salary Exit]
+			    )
+			
+			VAR OverallAvgY =
+			    AVERAGEX(
+			        Categories,
+			        [Retention Rate]
+			    )
+			
+			VAR Numerator = 
+			    SUMX(
+			        Categories,
+			        ([Average Annual Salary Exit] - OverallAvgX) * ([Retention Rate] - OverallAvgY)
+			    )
+			
+			VAR Denominator = 
+			    SQRT(
+			        SUMX(Categories, ([Average Annual Salary Exit] - OverallAvgX)^2) *
+			        SUMX(Categories, ([Retention Rate] - OverallAvgY)^2)
+			    )
+			
+			RETURN
+			    DIVIDE(Numerator, Denominator)
+			```
+		displayFolder: Correlation Scatterplot
+		lineageTag: 7e8075ee-0a34-476a-80d1-c0c597504f8e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Correlation Job Title 2' = ```
+			
+			VAR Categories =
+			        FILTER(
+			            ADDCOLUMNS(
+			                VALUES('DIM_Job Title'[Job Title]),
+			                "X", [Average Annual Salary Exit],
+			                "Y", [Retention Rate]
+			            ),
+			            NOT(ISBLANK([X]*[Y]))
+			        )
+			
+			VAR OverallAvgX =
+			    AVERAGEX(
+			        Categories,
+			        [X]
+			    )
+			
+			VAR OverallAvgY =
+			    AVERAGEX(
+			        Categories,
+			        [Y]
+			    )
+			
+			VAR Numerator = 
+			    SUMX(
+			        Categories,
+			        ([X] - OverallAvgX) * ([Y] - OverallAvgY)
+			    )
+			
+			VAR Denominator = 
+			    SQRT(
+			        SUMX(Categories, ([X] - OverallAvgX)^2) *
+			        SUMX(Categories, ([Y] - OverallAvgY)^2)
+			    )
+			
+			RETURN
+			    DIVIDE(Numerator, Denominator)
+			```
+		displayFolder: Correlation Scatterplot
+		lineageTag: b1e0ea51-f476-456c-925f-415534d9ebd6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Correlation Job Role 2' = ```
+			
+			VAR Categories =
+			        FILTER(
+			            ADDCOLUMNS(
+			                VALUES('DIM_Job'[Index]),
+			                "X", [Average Annual Salary Exit],
+			                "Y", [Retention Rate]
+			            ),
+			            NOT(ISBLANK([X]*[Y]))
+			        )
+			
+			VAR OverallAvgX =
+			    AVERAGEX(
+			        Categories,
+			        [X]
+			    )
+			
+			VAR OverallAvgY =
+			    AVERAGEX(
+			        Categories,
+			        [Y]
+			    )
+			
+			VAR Numerator = 
+			    SUMX(
+			        Categories,
+			        ([X] - OverallAvgX) * ([Y] - OverallAvgY)
+			    )
+			
+			VAR Denominator = 
+			    SQRT(
+			        SUMX(Categories, ([X] - OverallAvgX)^2) *
+			        SUMX(Categories, ([Y] - OverallAvgY)^2)
+			    )
+			
+			RETURN
+			    DIVIDE(Numerator, Denominator)
+			```
+		displayFolder: Correlation Scatterplot
+		lineageTag: 61458269-97af-4b97-800c-7ca14d596168
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Correlation Department 2' = ```
+			
+			VAR Categories =
+			        FILTER(
+			            ADDCOLUMNS(
+			                VALUES(DIM_Department[Index]),
+			                "X", [Average Annual Salary Exit],
+			                "Y", [Retention Rate]
+			            ),
+			            NOT(ISBLANK([X]*[Y]))
+			        )
+			
+			VAR OverallAvgX =
+			    AVERAGEX(
+			        Categories,
+			        [X]
+			    )
+			
+			VAR OverallAvgY =
+			    AVERAGEX(
+			        Categories,
+			        [Y]
+			    )
+			
+			VAR Numerator = 
+			    SUMX(
+			        Categories,
+			        ([X] - OverallAvgX) * ([Y] - OverallAvgY)
+			    )
+			
+			VAR Denominator = 
+			    SQRT(
+			        SUMX(Categories, ([X] - OverallAvgX)^2) *
+			        SUMX(Categories, ([Y] - OverallAvgY)^2)
+			    )
+			
+			RETURN
+			    DIVIDE(Numerator, Denominator)
+			```
+		displayFolder: Correlation Scatterplot
+		lineageTag: 311fe639-82bf-4852-b739-535b5fb90ba9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Correlation Business Unit 2' = ```
+			
+			VAR Categories =
+			        FILTER(
+			            ADDCOLUMNS(
+			                VALUES('DIM_Business Unit'[Index]),
+			                "X", [Average Annual Salary Exit],
+			                "Y", [Retention Rate]
+			            ),
+			            NOT(ISBLANK([X]*[Y]))
+			        )
+			
+			VAR OverallAvgX =
+			    AVERAGEX(
+			        Categories,
+			        [X]
+			    )
+			
+			VAR OverallAvgY =
+			    AVERAGEX(
+			        Categories,
+			        [Y]
+			    )
+			
+			VAR Numerator = 
+			    SUMX(
+			        Categories,
+			        ([X] - OverallAvgX) * ([Y] - OverallAvgY)
+			    )
+			
+			VAR Denominator = 
+			    SQRT(
+			        SUMX(Categories, ([X] - OverallAvgX)^2) *
+			        SUMX(Categories, ([Y] - OverallAvgY)^2)
+			    )
+			
+			RETURN
+			    DIVIDE(Numerator, Denominator)
+			```
+		displayFolder: Correlation Scatterplot
+		lineageTag: 0b9bf480-913e-4659-8f53-ab44a8ab9398
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Correlation 2' = ```
+			
+			VAR SelectedLevel = MAX('Area Level'[Order])
+			--VAR Correl =  
+			    // ROUND(
+			RETURN
+			        SWITCH(
+			            SelectedLevel,
+			            --3, [Correlation Job Title 2],
+			            2, [Correlation Job Role 2],
+			            1, [Correlation Department 2],
+			            [Correlation Business Unit 2]
+			        )
+			    // ,    2
+			    // )
+			
+			--VAR FormatCorr = "Correlation = " & Correl
+			--RETURN Correl
+			```
+		displayFolder: Correlation Scatterplot
+		lineageTag: bfb6da93-23e1-48ed-9829-e1bce424c050
+
+		formatStringDefinition = """Correlation = ""+0.00;""Correlation = ""-0.00;""Correlation = ""0.00"
+
+	measure 'Format Correlation 2' = ```
+			
+			--"Correlation = " & FORMAT([Correlation 2], "+0.00;-0.00;0")
+			IF(
+			    //[Employees Beginning of Period] + [Employees End of Period] = 0, BLANK(),
+			    ISBLANK([Correlation 2]), BLANK(),
+			    "Correlation = " & FORMAT([Correlation 2], "+0.00;-0.00;0")
+			)
+			
+			```
+		displayFolder: Correlation Scatterplot
+		lineageTag: 792b8bbb-949f-476d-a8ab-9be7a1942832
+
+	measure 'Format Correlation BU' = ```
+			
+			"Correlation = " & 
+			    FORMAT(
+			        [Correlation Business Unit 2],
+			        "+0.00;-0.00;0"
+			    )
+			
+			```
+		displayFolder: Correlation Scatterplot
+		lineageTag: 374c6094-297a-4e0c-ae4e-2f1612b855f7
+
+	measure 'Format Correlation Department' = ```
+			
+			"Correlation = " & 
+			    FORMAT(
+			        [Correlation Department 2],
+			        "+0.00;-0.00;0"
+			    )
+			
+			```
+		displayFolder: Correlation Scatterplot
+		lineageTag: 6b275451-bdec-49e7-aedf-07c8b4174507
+
+	measure 'Format Correlation Job Level' = ```
+			
+			"Correlation = " & 
+			    FORMAT(
+			        [Correlation Job Role 2],
+			        "+0.00;-0.00;0"
+			    )
+			
+			```
+		displayFolder: Correlation Scatterplot
+		lineageTag: 665aae36-5168-4e0b-88e3-5834e1517667
+
+	measure 'Format Correlation Job Title' = ```
+			
+			"Correlation = " & 
+			    FORMAT(
+			        [Correlation Job Title 2],
+			        "+0.00;-0.00;0"
+			    )
+			
+			```
+		displayFolder: Correlation Scatterplot
+		lineageTag: 8ba54324-e97e-4690-a373-bf508a82b439
+
+	measure 'Selected Level' = MAX('Area Level'[Order])
+		formatString: 0
+		displayFolder: Correlation Scatterplot
+		lineageTag: b549f20d-ca68-4dd4-a245-95ef55990959
+
+	measure 'ExtendLowerX 2' =
+			
+			VAR ExtendLimit = 0.97
+			VAR SelectedLevel = MAX('Area Level'[Order])
+			VAR MinValue =
+			    SWITCH(
+			        SelectedLevel,
+			        // 3, -- Job Title
+			        // MINX(
+			        //     ADDCOLUMNS(ALLSELECTED('DIM_Job Title'[Job Title]), "Val", [Average Annual Salary Exit]),
+			        //     [Val]
+			        // ),
+			        2, -- Job Level
+			        MINX(
+			            ADDCOLUMNS(ALLSELECTED(DIM_Job[Index]), "Val", [Average Annual Salary Exit]),
+			            [Val]
+			        ),
+			        1, -- Department
+			        MINX(
+			            ADDCOLUMNS(ALLSELECTED(DIM_Department[Index]), "Val", [Average Annual Salary Exit]),
+			            [Val]
+			        ),
+			        -- Business Unit
+			        MINX(
+			            ADDCOLUMNS(ALLSELECTED('DIM_Business Unit'[Index]), "Val", [Average Annual Salary Exit]),
+			            [Val]
+			        )
+			    )
+			RETURN
+			    MinValue*ExtendLimit
+		displayFolder: Correlation Scatterplot
+		lineageTag: c368f232-69e1-4ad3-8c13-4dbd48d1f192
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ExtendUpperX 2' = ```
+			
+			VAR ExtendLimit = 1.02
+			VAR SelectedLevel = MAX('Area Level'[Order])
+			VAR MaxValue =
+			    SWITCH(
+			        SelectedLevel,
+			        //3, 
+			        // MAXX(
+			        //     ADDCOLUMNS(ALLSELECTED('DIM_Job Title'[Job Title]), "Val", [Average Annual Salary Exit]),
+			        //     [Val]
+			        // ),
+			        2, 
+			        MAXX(
+			            ADDCOLUMNS(ALLSELECTED(DIM_Job[Index]), "Val", [Average Annual Salary Exit]),
+			            [Val]
+			        ),
+			        1, 
+			        MAXX(
+			            ADDCOLUMNS(ALLSELECTED(DIM_Department[Index]), "Val", [Average Annual Salary Exit]),
+			            [Val]
+			        ),
+			        -- Business Unit
+			        MAXX(
+			            ADDCOLUMNS(ALLSELECTED('DIM_Business Unit'[Index]), "Val", [Average Annual Salary Exit]),
+			            [Val]
+			        )
+			    )
+			RETURN
+			    MaxValue*ExtendLimit
+			```
+		displayFolder: Correlation Scatterplot
+		lineageTag: e34758be-053e-43b1-87da-e7d82f00e514
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ExtendLowerY 2' = ```
+			
+			VAR ExtendLimit = 0.99
+			VAR SelectedLevel = MAX('Area Level'[Order])
+			VAR MinValue =
+			    SWITCH(
+			        SelectedLevel,
+			        //3, 
+			        // MINX(
+			        //     ADDCOLUMNS(ALLSELECTED('DIM_Job Title'[Job Title]), "Val", [Retention Rate]),
+			        //     [Val]
+			        // ),
+			        2, 
+			        MINX(
+			            ADDCOLUMNS(ALLSELECTED(DIM_Job[Index]), "Val", [Retention Rate]),
+			            [Val]
+			        ),
+			        1, 
+			        MINX(
+			            ADDCOLUMNS(ALLSELECTED(DIM_Department[Index]), "Val", [Retention Rate]),
+			            [Val]
+			        ),
+			        -- Business Unit
+			        MINX(
+			            ADDCOLUMNS(ALLSELECTED('DIM_Business Unit'[Index]), "Val", [Retention Rate]),
+			            [Val]
+			        )
+			    )
+			RETURN
+			    MinValue*ExtendLimit
+			```
+		displayFolder: Correlation Scatterplot
+		lineageTag: 574c0a3c-f23b-4b55-9804-380ea1358684
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ExtendUpperY 2' = ```
+			
+			VAR ExtendLimit = 1.01
+			VAR SelectedLevel = MAX('Area Level'[Order])
+			VAR MinValue =
+			    SWITCH(
+			        SelectedLevel,
+			        //3, 
+			        // MINX(
+			        //     ADDCOLUMNS(ALLSELECTED('DIM_Job Title'[Job Title]), "Val", [Retention Rate]),
+			        //     [Val]
+			        // ),
+			        2, 
+			        MAXX(
+			            ADDCOLUMNS(ALLSELECTED(DIM_Job[Index]), "Val", [Retention Rate]),
+			            [Val]
+			        ),
+			        1, 
+			        MAXX(
+			            ADDCOLUMNS(ALLSELECTED(DIM_Department[Index]), "Val", [Retention Rate]),
+			            [Val]
+			        ),
+			        -- Business Unit
+			        MAXX(
+			            ADDCOLUMNS(ALLSELECTED('DIM_Business Unit'[Index]), "Val", [Retention Rate]),
+			            [Val]
+			        )
+			    )
+			RETURN
+			    MinValue*ExtendLimit
+			```
+		displayFolder: Correlation Scatterplot
+		lineageTag: 481fcfea-0211-4255-a090-d1469f4b7113
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	partition Measure = m
 		mode: import
@@ -1340,6 +1513,4 @@ table Measure
 	annotation PBI_ResultType = Table
 
 	annotation PBI_NavigationStepName = Navigation
-
-	annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"DIM_Job Title","TableItemName":"Job Title (clusters)","ObjectType":4},"LinkType":"UsedInGroup"}]
 

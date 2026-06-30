@@ -1,0 +1,33 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "aa5f89a086d4a947b653",
+  "position": {
+    "x": 11.798140633064321,
+    "y": 201.24918892198269,
+    "z": 3000,
+    "height": 100.17842227949532,
+    "width": 322,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "Workforce button",
+    "groupMode": "ScaleMode",
+    "objects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "parentGroupName": "5b204135cb3570c79554",
+  "isHidden": true
+}

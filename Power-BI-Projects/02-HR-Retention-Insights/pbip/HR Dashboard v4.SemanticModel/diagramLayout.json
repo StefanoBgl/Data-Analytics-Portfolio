@@ -49,18 +49,6 @@
         },
         {
           "location": {
-            "x": 2424,
-            "y": 246.5
-          },
-          "nodeIndex": "DIM_Job Title",
-          "size": {
-            "height": 128,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
             "x": 0,
             "y": 211.5
           },
@@ -138,7 +126,10 @@
           "zIndex": 0
         },
         {
-          "location": {},
+          "location": {
+            "x": 2708,
+            "y": 175.5
+          },
           "nodeIndex": "Waffle Charts",
           "size": {
             "height": 200,
@@ -147,7 +138,10 @@
           "zIndex": 0
         },
         {
-          "location": {},
+          "location": {
+            "x": 2992,
+            "y": 199.5
+          },
           "nodeIndex": "Date level",
           "nodeLineageTag": "680a1e86-527d-4fd9-ae97-9d1790fb9961",
           "size": {
@@ -158,7 +152,20 @@
         },
         {
           "location": {},
-          "nodeIndex": "Area_Resource Level",
+          "nodeIndex": "Area Level Correlation",
+          "nodeLineageTag": "d2b93cec-249a-48af-9f56-612271447b45",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3276,
+            "y": 199.5
+          },
+          "nodeIndex": "Area Level",
           "size": {
             "height": 152,
             "width": 234
@@ -167,7 +174,8 @@
         },
         {
           "location": {},
-          "nodeIndex": "Icon Growth %",
+          "nodeIndex": "DIM_Job",
+          "nodeLineageTag": "822345d8-7cc6-4004-ab05-2290afbf6611",
           "size": {
             "height": 128,
             "width": 234
@@ -217,8 +225,8 @@
         },
         {
           "location": {
-            "x": 873.45422525900733,
-            "y": 511.77472882504833
+            "x": 881.21064292027961,
+            "y": 238.36100626519902
           },
           "nodeIndex": "DIM_Business Unit",
           "nodeLineageTag": "55474957-b6cf-4a60-85c6-ae49a0dffb64",
@@ -256,8 +264,8 @@
         },
         {
           "location": {
-            "x": 877.27878002828038,
-            "y": 305.28545645446263
+            "x": 894.73071976614324,
+            "y": 468.17022734118137
           },
           "nodeIndex": "DIM_Department",
           "nodeLineageTag": "62641950-b9cf-4830-bc3e-b3e412421181",
@@ -295,20 +303,46 @@
         },
         {
           "location": {
-            "x": 873.89796831150943,
-            "y": 698.36947381486073
+            "x": 1256.8988206050888,
+            "y": 308.33371838616068
           },
-          "nodeIndex": "DIM_Job Title",
-          "nodeLineageTag": "905b894d-c0bc-491a-b9bc-c0d1c9dfb88e",
+          "nodeIndex": "Area Level",
+          "nodeLineageTag": "3cac774d-02aa-40d6-a5ec-01ff8140a3d4",
           "size": {
             "height": 152,
             "width": 234
           },
-          "zIndex": 8
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1256.8988206050888,
+            "y": 564.29550120814724
+          },
+          "nodeIndex": "Area Level Correlation",
+          "nodeLineageTag": "d2b93cec-249a-48af-9f56-612271447b45",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 905.92092143251625,
+            "y": 845.46564142926889
+          },
+          "nodeIndex": "DIM_Job",
+          "nodeLineageTag": "822345d8-7cc6-4004-ab05-2290afbf6611",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "Layout 1",
-      "zoomValue": 55.599173134922388,
+      "zoomValue": 51.570198701031032,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

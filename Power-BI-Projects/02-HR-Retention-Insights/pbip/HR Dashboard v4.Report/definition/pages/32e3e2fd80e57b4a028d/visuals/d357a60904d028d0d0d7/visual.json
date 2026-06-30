@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "d357a60904d028d0d0d7",
+  "position": {
+    "x": 331.79814063306435,
+    "y": 200.91585558864935,
+    "z": 2000,
+    "height": 110,
+    "width": 402.22222222222223,
+    "tabOrder": 4000
+  },
+  "visualGroup": {
+    "displayName": "Retention Rate button",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "5b204135cb3570c79554",
+  "isHidden": true
+}
