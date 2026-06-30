@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "0903e05f523a7de6a127",
+  "position": {
+    "x": 8.2775494590347112,
+    "y": 157.35631093940003,
+    "z": 3000,
+    "height": 390.24148421348752,
+    "width": 1847.0248990626724,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "Waffles",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "f337d504d62a520ea521",
+  "isHidden": true
+}

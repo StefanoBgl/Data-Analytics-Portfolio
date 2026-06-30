@@ -1,0 +1,200 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU10",
+      "reportVersionAtImport": {
+        "visual": "1.8.96",
+        "report": "2.0.96",
+        "page": "1.3.96"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Custom28493839549054334.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.96",
+        "report": "2.0.96",
+        "page": "1.3.96"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b68abedfd91a86ebddc3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DIM_Date"
+              }
+            },
+            "Property": "Year"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DIM_Date",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 2,
+                  "Left": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "d"
+                        }
+                      },
+                      "Property": "Year"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "2016L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "ChicletSlicer1448559807354",
+    "enlightenWaffleChartC94C0BDE416B413A8071A92B5E75A718",
+    "Timeline1447991079100",
+    "violinPlot4D46EB9EB3A141D9BA2289793175D971",
+    "WaffleChart1453776852267"
+  ],
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "1._Workforce19596739061278912.JPG",
+          "path": "1._Workforce19596739061278912.JPG",
+          "type": "Image"
+        },
+        {
+          "name": "2._Retention_Rate4708241349838994.JPG",
+          "path": "2._Retention_Rate4708241349838994.JPG",
+          "type": "Image"
+        },
+        {
+          "name": "clear_icon6023594837778483.png",
+          "path": "clear_icon6023594837778483.png",
+          "type": "Image"
+        },
+        {
+          "name": "Custom28493839549054334.json",
+          "path": "Custom28493839549054334.json",
+          "type": "Image"
+        },
+        {
+          "name": "gith013474507971068306.png",
+          "path": "gith013474507971068306.png",
+          "type": "Image"
+        },
+        {
+          "name": "LinkedIn_logo_initials8356330661216396.png",
+          "path": "LinkedIn_logo_initials8356330661216396.png",
+          "type": "Image"
+        },
+        {
+          "name": "Maven55595738695004902.png",
+          "path": "Maven55595738695004902.png",
+          "type": "Image"
+        },
+        {
+          "name": "spinner10_2925227933488787.png",
+          "path": "spinner10_2925227933488787.png",
+          "type": "Image"
+        },
+        {
+          "name": "switchOFF6690211675650666.png",
+          "path": "switchOFF6690211675650666.png",
+          "type": "Image"
+        },
+        {
+          "name": "switchON7533979124198142.png",
+          "path": "switchON7533979124198142.png",
+          "type": "Image"
+        },
+        {
+          "name": "users_432547213101555816.png",
+          "path": "users_432547213101555816.png",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

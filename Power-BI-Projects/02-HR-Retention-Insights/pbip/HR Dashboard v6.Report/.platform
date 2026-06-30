@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "HR Dashboard v6"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "db74399d-518c-43cd-9d46-14ed078abda1"
+  }
+}

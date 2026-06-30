@@ -1,0 +1,42 @@
+DEFINE
+	VAR __DS0FilterTable = 
+		TREATAS({"'DIM_Job Title'[Job Title]"}, 'Area_Resource Level'[Fields])
+
+	VAR __DS0FilterTable2 = 
+		FILTER(KEEPFILTERS(VALUES('DIM_Date'[Year])), 'DIM_Date'[Year] >= 2013)
+
+	VAR __DS0Core = 
+		SUMMARIZECOLUMNS(
+			'DIM_Job Title'[Job Title],
+			__DS0FilterTable,
+			__DS0FilterTable2,
+			"Average_Annual_Salary_Exit", 'Measure'[Average Annual Salary Exit],
+			"Retention_Rate", 'Measure'[Retention Rate],
+			"Employee_Departures", IGNORE('Measure'[Employee Departures])
+		)
+
+	VAR __DS0IntersectionCount = CALCULATE(COUNTROWS(__DS0Core))
+
+	VAR __DS0BodyOverlappingPointsSample = 
+		SAMPLECARTESIANPOINTSBYCOVER(3500, __DS0Core, [Average_Annual_Salary_Exit], [Retention_Rate])
+
+EVALUATE
+	ROW(
+	"DS0IntersectionCount", __DS0IntersectionCount
+)
+
+EVALUATE
+	SUMMARIZECOLUMNS(
+		__DS0FilterTable,
+		__DS0FilterTable2,
+		"ExtendLowerX", IGNORE('Measure'[ExtendLowerX]),
+		"ExtendUpperX", IGNORE('Measure'[ExtendUpperX]),
+		"ExtendLowerY", IGNORE('Measure'[ExtendLowerY]),
+		"Correlation", IGNORE('Measure'[Correlation])
+	)
+
+EVALUATE
+	__DS0BodyOverlappingPointsSample
+
+ORDER BY
+	'DIM_Job Title'[Job Title]

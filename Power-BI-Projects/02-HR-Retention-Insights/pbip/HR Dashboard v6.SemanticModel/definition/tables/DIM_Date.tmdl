@@ -1,0 +1,120 @@
+table DIM_Date
+	lineageTag: eb9738cb-1a1a-4274-8675-697580196dec
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 56900aa9-affe-4d28-8ac0-496a9b673731
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e16c083-1921-44e6-b51c-3d4c2203b6ea
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: d4b3d481-a617-4511-a8d9-224a5bb53f90
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter Year'
+		dataType: string
+		lineageTag: 986e9404-1a94-4bdd-9231-d87d2d7e902c
+		summarizeBy: none
+		sourceColumn: Quarter Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b496665-b321-4cd5-b3fb-e676cc78b846
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 26adb394-e3a2-4ad2-b961-8feb5a24c1c7
+		summarizeBy: none
+		sourceColumn: Month Name
+		sortByColumn: Month
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year'
+		dataType: string
+		lineageTag: 0e770868-dab8-45b4-9599-42590b25e2ff
+		summarizeBy: none
+		sourceColumn: Month Year
+		sortByColumn: 'Month Year S'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year S'
+		dataType: string
+		lineageTag: 20272fe1-4584-4316-ba1b-53fdd648eed1
+		summarizeBy: none
+		sourceColumn: Month Year S
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_Date = m
+		mode: import
+		source = ```
+				let 
+				// Create parameter 
+				    StartDate = List.Min(FACT_Employees[Hire Date]),
+				    EndDate = List.Max(FACT_Employees[Exit Date]),
+				    Step = Duration.Days(EndDate - StartDate)+1, 
+				// Create the List of date
+				    Source = List.Dates(StartDate,Step, #duration(1,0,0,0)), 
+				    #"Converted to Table" = Table.FromList(Source, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Converted to Table",{{"Column1", type date}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Column1", "Date"}}),
+				// Create additional columns 
+				    #"Inserted Year" = Table.AddColumn(#"Renamed Columns", "Year", each Date.Year([Date]), Int64.Type),
+				    #"Inserted Quarter" = Table.AddColumn(#"Inserted Year", "Quarter", each Date.QuarterOfYear([Date]), Int64.Type),
+				    #"Inserted Quarter Year" = Table.AddColumn(
+				    #"Inserted Quarter", 
+				    "Quarter Year", 
+				    each Text.Combine({
+				        Text.From([Year], "en-US"), // Year first
+				        "/",                        // Space
+				        "Q",                        // Letter "Q"
+				        Text.From([Quarter], "en-US") // Quarter
+				    }), 
+				    type text
+				), 
+				    #"Inserted Month" = Table.AddColumn(#"Inserted Quarter Year", "Month", each Date.Month([Date]), Int64.Type),
+				    #"Inserted Month Name" = Table.AddColumn(#"Inserted Month", "Month Name", each Text.Start(Date.MonthName([Date]),3), type text),
+				    #"Inserted Month Year" = Table.AddColumn(#"Inserted Month Name", "Month Year", each Text.Combine({Text.From([Year], "en-US"), " ", [Month Name]}), type text),
+				    #"Inserted Month Year S" = Table.AddColumn(#"Inserted Month Year", "Month Year S", each Text.Combine({Text.From([Year], "en-US"), Text.PadStart(Text.From([Month], "en-US"), 2, "0")}), type text)
+				in
+				    #"Inserted Month Year S"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

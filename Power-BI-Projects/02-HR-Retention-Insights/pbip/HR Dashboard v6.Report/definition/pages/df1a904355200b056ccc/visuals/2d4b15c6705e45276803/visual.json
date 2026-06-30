@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "2d4b15c6705e45276803",
+  "position": {
+    "x": 367,
+    "y": 89,
+    "z": 0,
+    "height": 72.157061845252144,
+    "width": 217.99240340987217,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "Badge",
+    "groupMode": "ScaleMode"
+  }
+}

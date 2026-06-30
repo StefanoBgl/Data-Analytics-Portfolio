@@ -1,0 +1,39 @@
+// Welcome to DAX query view! Learn more about DAX queries at https://aka.ms/dax-queries.
+// Right-click on tables, columns, or measures in the data pane to access quick queries, or ask Copilot for help writing DAX.
+
+// Select "Run" to try this sample DAX query.
+EVALUATE
+VAR RowAvg =
+    FILTER(
+        ADDCOLUMNS(
+            VALUES('DIM_Business Unit'[Business Unit]),
+            "Avg Salary Row", CALCULATE([Average Annual Salary Exit], DIM_Date[Year] >= 2013),
+            "Avg Retention Row", CALCULATE([Retention Rate], DIM_Date[Year] >= 2013)
+        ),
+        NOT(ISBLANK([Avg Salary Row])) && NOT(ISBLANK([Avg Retention Row]))
+    )
+
+VAR OverallAvg =
+    ADDCOLUMNS(
+        RowAvg,
+        "Avg Salary Overall",
+            DIVIDE(
+                SUMX(RowAvg, [Avg Salary Row]),
+                COUNTROWS(RowAvg)
+            ),
+        "Avg Retention Overall",
+            DIVIDE(
+                SUMX(RowAvg, [Avg Retention Row]),
+                COUNTROWS(RowAvg)
+            )
+    )
+
+VAR RowDeviances =
+    ADDCOLUMNS(
+        OverallAvg,
+        "Row Deviance Y", [Avg Salary Row] - [Avg Salary Overall],
+        "Row Deviance X", [Avg Retention Row] - [Avg Retention Overall]
+    )
+
+RETURN RowDeviances
+

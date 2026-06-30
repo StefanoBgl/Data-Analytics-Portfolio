@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "9386aa9fb3c7e7a6ab10",
+  "position": {
+    "x": 1377.1428571428571,
+    "y": 685.64982854184723,
+    "z": 4000,
+    "height": 875.48244261237392,
+    "width": 1190.8969771437742,
+    "tabOrder": 4000
+  },
+  "visualGroup": {
+    "displayName": "Retention Rate over Time",
+    "groupMode": "ScaleMode"
+  }
+}

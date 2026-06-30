@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "79719cf0d4b046cbc5d7",
+  "position": {
+    "x": 98.495879298318144,
+    "y": 681.48500271268767,
+    "z": 2000,
+    "height": 870.49060893378464,
+    "width": 1157.9920944531998,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "Correlation Salary-RR",
+    "groupMode": "ScaleMode"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "37ad34630d29e5cd1322",
+  "position": {
+    "x": 752.38751663006713,
+    "y": 1004,
+    "z": 4000,
+    "height": 533.60648853126452,
+    "width": 1841.2974497892192,
+    "tabOrder": 4000
+  },
+  "visualGroup": {
+    "displayName": "Salary Chart",
+    "groupMode": "ScaleMode"
+  }
+}
