@@ -1,9 +1,14 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
   "displayName": "Clear Overview",
   "name": "59847083875838b090e4",
   "options": {
-    "targetVisualNames": []
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "9564546eaa1cfa9a5e7f",
+      "e2ffede8e9b50f32754f",
+      "4c6b050fadea041dc7f4"
+    ]
   },
   "explorationState": {
     "version": "1.3",
@@ -11,11 +16,429 @@
     "sections": {
       "9617590c3faccc4e2e2f": {
         "visualContainers": {
+          "1a68daa9a7be659b8d46": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "1a876c036c2b4aab40f6": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "cc77d578135870ec4b3d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "Total Quantity"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "multiRowCard",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "Total Quantity"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "405d77606af3a073db92": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "1d909acd2e54805db981",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Calendar"
+                        }
+                      },
+                      "Property": "Month Name"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c5b007d8d2b5196ea711",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "Total Quantity"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Calendar"
+                        }
+                      },
+                      "Property": "Month Name"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "4c6b050fadea041dc7f4": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "2fbbf582b40238929aae",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DIM_Store"
+                        }
+                      },
+                      "Property": "Store"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DIM_Store"
+                        }
+                      },
+                      "Property": "Store"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "6d67463aacee1fbe71e1": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "ba98f353eed1200462bd",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DIM_Store"
+                        }
+                      },
+                      "Property": "Store"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "28903fe5ae8018003666",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "Total Quantity"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "donutChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "Total Quantity"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DIM_Store"
+                        }
+                      },
+                      "Property": "Store"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "7c48b3d301448a2130d2": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "76dfd97970c042d59333",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "Total Sales"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "multiRowCard",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "Total Sales"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "8a2c46e04e9c6215cc80": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "0960bbc400a7488e8099",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Calendar"
+                        }
+                      },
+                      "Property": "Month Name"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "9d059b9cd040e605ba20",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "Total Quantity"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Calendar"
+                        }
+                      },
+                      "Property": "Month Name"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "9564546eaa1cfa9a5e7f": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "fcf727c0d96a6a3de6a7",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Calendar"
+                        }
+                      },
+                      "Property": "Date"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4fb4e816b27621441983",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "c",
+                        "Entity": "Calendar",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "c"
+                                    }
+                                  },
+                                  "Property": "Is Before Max Date"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "true"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Calendar"
+                        }
+                      },
+                      "Property": "Is Before Max Date"
+                    }
+                  },
+                  "howCreated": 1
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "Timeline1447991079100",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Calendar"
+                        }
+                      },
+                      "Property": "Date"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "a4d3ab82369b0a830935": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
           "b09ea925a058ffc83a99": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "226af194ac87435a7001",
+                  "name": "d707b1e5ca08aedba977",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -30,7 +453,7 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "7a816e400ec0e2a7004d",
+                  "name": "0f44ba1d08925d935da1",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -45,7 +468,7 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "195e0ea36a17b08cecea",
+                  "name": "b43806235b67e5819c05",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -60,7 +483,7 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "e49930f5821599738561",
+                  "name": "0a2bd8817ed945ea368b",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -75,7 +498,7 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "68dc7a08509206ce5896",
+                  "name": "4c25245328a33800e50a",
                   "type": "Advanced",
                   "expression": {
                     "Arithmetic": {
@@ -110,7 +533,7 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "c8c4cae8ee32311ac606",
+                  "name": "027b8a5c2a66b876b35c",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -125,7 +548,7 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "00af9cb80a2b800b721e",
+                  "name": "d96271c0e16d9999e3e0",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -213,17 +636,23 @@
                     }
                   ],
                   "root": {
-                    "identityValues": null
+                    "identityValues": []
                   }
                 }
               ]
+            }
+          },
+          "d349597244dbed2f4f5c": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
             }
           },
           "d40dfbfd809350812e17": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "b8e19dc0807b66ea1acc",
+                  "name": "ca092f1169ab4e18a248",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -238,7 +667,7 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "ee3ba4f8289dd7b72bc1",
+                  "name": "53175b8437e0b9ebc02e",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -273,56 +702,26 @@
               }
             }
           },
-          "ea7ac92c1f2c309364c9": {
+          "d7f4ffb6e7878689b177": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "78c287cbae4b9d6dcd6a",
+                  "name": "8e3be525b121e76b6a06",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "DIM_Product"
+                          "Entity": "Calendar"
                         }
                       },
-                      "Property": "Product Category"
+                      "Property": "Month Name"
                     }
                   },
                   "howCreated": 0
                 },
                 {
-                  "name": "d1b42f6fcb97ec2a96b2",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "DIM_Product"
-                        }
-                      },
-                      "Property": "Product Type"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "904e94fa612c6a12027a",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "DIM_Product"
-                        }
-                      },
-                      "Property": "Product"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "78c3237b9cd7b0ae3ebb",
+                  "name": "ba85ab490c5d55c12b65",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -339,96 +738,29 @@
               ]
             },
             "singleVisual": {
-              "visualType": "clusteredBarChart",
+              "visualType": "lineChart",
               "objects": {},
-              "orderBy": [
-                {
-                  "Direction": 2,
-                  "Expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "Total Sales"
-                    }
-                  }
-                }
-              ],
               "activeProjections": {
                 "Category": [
                   {
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "DIM_Product"
+                          "Entity": "Calendar"
                         }
                       },
-                      "Property": "Product Category"
+                      "Property": "Month Name"
                     }
                   }
                 ]
               }
             }
           },
-          "1a68daa9a7be659b8d46": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {}
-            }
-          },
-          "9564546eaa1cfa9a5e7f": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "fca22b9a97c30b6bcdc0",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Calendar"
-                        }
-                      },
-                      "Property": "Date"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "Timeline1447991079100",
-              "objects": {},
-              "orderBy": [
-                {
-                  "Direction": 1,
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Calendar"
-                        }
-                      },
-                      "Property": "Date"
-                    }
-                  }
-                }
-              ]
-            }
-          },
-          "a4d3ab82369b0a830935": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {}
-            }
-          },
           "e2ffede8e9b50f32754f": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "fe9f64c53231602d404b",
+                  "name": "2fa548107564008962d1",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -443,7 +775,7 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "60704eef5d3ee2005260",
+                  "name": "30c6cf22c20b1a01b197",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -470,13 +802,6 @@
                           "expr": {
                             "Literal": {
                               "Value": "'Dropdown'"
-                            }
-                          }
-                        },
-                        "isInvertedSelectionMode": {
-                          "expr": {
-                            "Literal": {
-                              "Value": "true"
                             }
                           }
                         }
@@ -539,72 +864,56 @@
               ]
             }
           },
-          "d349597244dbed2f4f5c": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {}
-            }
-          },
-          "4c6b050fadea041dc7f4": {
+          "ea7ac92c1f2c309364c9": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "05de40e193d18d376e87",
+                  "name": "48b09410d3d7c7a275c7",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "DIM_Store"
+                          "Entity": "DIM_Product"
                         }
                       },
-                      "Property": "Store"
+                      "Property": "Product Category"
                     }
                   },
                   "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "slicer",
-              "objects": {
-                "merge": {
-                  "data": [
-                    {
-                      "properties": {
-                        "mode": {
-                          "expr": {
-                            "Literal": {
-                              "Value": "'Dropdown'"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              },
-              "activeProjections": {
-                "Values": [
-                  {
+                },
+                {
+                  "name": "7e8ed1514a8ba74ea0bc",
+                  "type": "Categorical",
+                  "expression": {
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "DIM_Store"
+                          "Entity": "DIM_Product"
                         }
                       },
-                      "Property": "Store"
+                      "Property": "Product Type"
                     }
-                  }
-                ]
-              }
-            }
-          },
-          "1a876c036c2b4aab40f6": {
-            "filters": {
-              "byExpr": [
+                  },
+                  "howCreated": 0
+                },
                 {
-                  "name": "acb85a26e2dc3c0aea21",
+                  "name": "a9ce35e538878697c53c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DIM_Product"
+                        }
+                      },
+                      "Property": "Product"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "47b0a6cf806d5e962855",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -613,7 +922,7 @@
                           "Entity": "Measure"
                         }
                       },
-                      "Property": "Total Quantity"
+                      "Property": "Total Sales"
                     }
                   },
                   "howCreated": 0
@@ -621,7 +930,7 @@
               ]
             },
             "singleVisual": {
-              "visualType": "multiRowCard",
+              "visualType": "clusteredBarChart",
               "objects": {},
               "orderBy": [
                 {
@@ -633,127 +942,32 @@
                           "Entity": "Measure"
                         }
                       },
-                      "Property": "Total Quantity"
+                      "Property": "Total Sales"
                     }
                   }
                 }
-              ]
-            }
-          },
-          "8a2c46e04e9c6215cc80": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "394d902881066d8eda0c",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Calendar"
-                        }
-                      },
-                      "Property": "Month Name"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "b8c224d24a1a0110aa7e",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "Total Quantity"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "lineChart",
-              "objects": {},
+              ],
               "activeProjections": {
                 "Category": [
                   {
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Calendar"
+                          "Entity": "DIM_Product"
                         }
                       },
-                      "Property": "Month Name"
+                      "Property": "Product Category"
                     }
                   }
                 ]
               }
-            }
-          },
-          "ce3472d3c3df3f992050": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "3fadb432631265ca2434",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "Total Sales"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "card",
-              "objects": {},
-              "orderBy": [
-                {
-                  "Direction": 2,
-                  "Expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "Total Sales"
-                    }
-                  }
-                }
-              ]
             }
           },
           "f0b489b76ce804bfa0c5": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "69f8766282abc09b3d0c",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "Total Sales"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "1b44abc4cd85a5bda900",
+                  "name": "363e6e2be03d15d1086d",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -763,6 +977,21 @@
                         }
                       },
                       "Property": "Store"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ab52bc8f168840282987",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "Total Sales"
                     }
                   },
                   "howCreated": 0
@@ -797,209 +1026,6 @@
                         }
                       },
                       "Property": "Store"
-                    }
-                  }
-                ]
-              }
-            }
-          },
-          "ac260891237f02cc3697": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "b9c1723c928de0345119",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "Total Quantity"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "card",
-              "objects": {},
-              "orderBy": [
-                {
-                  "Direction": 2,
-                  "Expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "Total Quantity"
-                    }
-                  }
-                }
-              ]
-            }
-          },
-          "6d67463aacee1fbe71e1": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "cfd0072a987a9de6ec91",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "DIM_Store"
-                        }
-                      },
-                      "Property": "Store"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "5d08c821c30bbe1d3213",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "Total Quantity"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "donutChart",
-              "objects": {},
-              "orderBy": [
-                {
-                  "Direction": 2,
-                  "Expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "Total Quantity"
-                    }
-                  }
-                }
-              ],
-              "activeProjections": {
-                "Category": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "DIM_Store"
-                        }
-                      },
-                      "Property": "Store"
-                    }
-                  }
-                ]
-              }
-            }
-          },
-          "7c48b3d301448a2130d2": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "cbbbb920a7174727635c",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "Total Sales"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "multiRowCard",
-              "objects": {},
-              "orderBy": [
-                {
-                  "Direction": 2,
-                  "Expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "Total Sales"
-                    }
-                  }
-                }
-              ]
-            }
-          },
-          "d7f4ffb6e7878689b177": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "ccffdd0cb05a0257001b",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Calendar"
-                        }
-                      },
-                      "Property": "Month Name"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "97f59f30c7764edb4711",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "Total Sales"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "lineChart",
-              "objects": {},
-              "activeProjections": {
-                "Category": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Calendar"
-                        }
-                      },
-                      "Property": "Month Name"
                     }
                   }
                 ]
@@ -1010,7 +1036,7 @@
             "filters": {
               "byExpr": [
                 {
-                  "name": "bd826514c83e25b986c5",
+                  "name": "a482a3cc63a6ba770bdb",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -1019,7 +1045,7 @@
                           "Entity": "Measure"
                         }
                       },
-                      "Property": "Total Quantity"
+                      "Property": "Total Number of Transactions"
                     }
                   },
                   "howCreated": 0
@@ -1045,77 +1071,6 @@
                 }
               ]
             }
-          },
-          "405d77606af3a073db92": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "8accdb159497ee73dc5c",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Calendar"
-                        }
-                      },
-                      "Property": "Month Name"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "a77aefdd0a7041b32615",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "Total Quantity"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "lineChart",
-              "objects": {},
-              "activeProjections": {
-                "Category": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Calendar"
-                        }
-                      },
-                      "Property": "Month Name"
-                    }
-                  }
-                ]
-              }
-            }
-          }
-        },
-        "visualContainerGroups": {
-          "6716f3d1aa4c34957e56": {
-            "isHidden": false
-          },
-          "f81e98de5b2e87f538f3": {
-            "isHidden": false
-          },
-          "316354bbf94677cfa03d": {
-            "isHidden": false
-          },
-          "9bf8f2e6b98fdbc30295": {
-            "isHidden": false
-          },
-          "520a94338b27e85ece38": {
-            "isHidden": false
           }
         }
       }

@@ -1,2 +1,12 @@
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+
+# DAX query view and TMDL view tabs
+**/*.SemanticModel/DAXQueries/
+**/*.SemanticModel/TMDLScripts/
+
+# Power BI: pending Power Query edits (optional, see below)
+**/.pbi/unappliedChanges.json
+
+# Binary Power BI files (if PBIP is your only source of truth)
+*.pbix

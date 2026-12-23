@@ -92,6 +92,15 @@ table Calendar
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Is Before Max Date'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cb1335af-5dfb-4051-851f-1d19d9eafe59
+		summarizeBy: none
+		sourceColumn: Is Before Max Date
+
+		annotation SummarizationSetBy = Automatic
+
 	hierarchy 'Date Hierarchy'
 		lineageTag: eab285b0-ca67-4c85-83c4-21b852a55b6a
 
@@ -105,9 +114,11 @@ table Calendar
 		source = ```
 				let 
 				// Create parameter 
-				    StartDate = List.Min(FACT_Transaction[Transaction Date]),
-				    //StartDate = #date(2023,1,1),
-				    EndDate = List.Max(FACT_Transaction[Transaction Date]),
+				    TransactionDates = List.Buffer(FACT_Transaction[Transaction Date]),
+				    MinDate = List.Min(TransactionDates),
+				    MaxDate = List.Max(TransactionDates),
+				    StartDate = #date(Date.Year(MinDate), 1, 1),
+				    EndDate = #date(Date.Year(MaxDate), 12, 31),
 				    Step = Duration.Days(EndDate - StartDate)+1, 
 				// Create the List of date
 				    Source = List.Dates(StartDate,Step, #duration(1,0,0,0)), 
@@ -136,9 +147,11 @@ table Calendar
 				    #"Added Fiscal Quarter" = Table.AddColumn(#"Added Fiscal Year", "Fiscal Quarter", each Number.RoundUp([Fiscal Month]/3)),
 				    #"Added IsWeekend" = Table.AddColumn(#"Added Fiscal Quarter", "IsWeekend", each if [Day of Week] >= 5 then 1 else 0),
 				    #"Changed Type1" = Table.TransformColumnTypes(#"Added IsWeekend",{{"Fiscal Quarter", Int64.Type}, {"Fiscal Year", Int64.Type}, {"Fiscal Month", Int64.Type}, {"End of Month", type date}, {"Month Year S", Int64.Type}, {"Month Name Full", type text}, {"IsWeekend", Int64.Type}}),
-				    #"Columns removed by Measure Killer"= Table.SelectColumns(#"Changed Type1",{"Day of Week","Date","Month Name Full","Year","Week of Month","Month Name","Month Year S","Day","Week Day"})
+				    #"Columns removed"= Table.SelectColumns(#"Changed Type1",{"Day of Week","Date","Month Name Full","Year","Week of Month","Month Name","Month Year S","Day","Week Day"}),
+				    #"Added Custom" = Table.AddColumn(#"Columns removed", "Is Before Max Date", each [Date] <= MaxTransactionDate),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom",{{"Is Before Max Date", type logical}})
 				in
-				    #"Columns removed by Measure Killer"
+				    #"Changed Type2"
 				```
 
 	annotation PBI_NavigationStepName = Navigation

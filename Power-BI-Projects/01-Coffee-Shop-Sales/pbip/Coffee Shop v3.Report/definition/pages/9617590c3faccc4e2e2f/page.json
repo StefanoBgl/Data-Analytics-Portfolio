@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
   "name": "9617590c3faccc4e2e2f",
   "displayName": "Overview",
   "displayOption": "FitToPage",
@@ -187,17 +187,7 @@
     },
     {
       "source": "d7f4ffb6e7878689b177",
-      "target": "ce3472d3c3df3f992050",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d7f4ffb6e7878689b177",
       "target": "f0b489b76ce804bfa0c5",
-      "type": "NoFilter"
-    },
-    {
-      "source": "d7f4ffb6e7878689b177",
-      "target": "ac260891237f02cc3697",
       "type": "NoFilter"
     },
     {
@@ -257,17 +247,7 @@
     },
     {
       "source": "7c48b3d301448a2130d2",
-      "target": "ce3472d3c3df3f992050",
-      "type": "NoFilter"
-    },
-    {
-      "source": "7c48b3d301448a2130d2",
       "target": "6d67463aacee1fbe71e1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "7c48b3d301448a2130d2",
-      "target": "ac260891237f02cc3697",
       "type": "NoFilter"
     },
     {
@@ -337,16 +317,6 @@
     },
     {
       "source": "1a876c036c2b4aab40f6",
-      "target": "ac260891237f02cc3697",
-      "type": "NoFilter"
-    },
-    {
-      "source": "1a876c036c2b4aab40f6",
-      "target": "ce3472d3c3df3f992050",
-      "type": "NoFilter"
-    },
-    {
-      "source": "1a876c036c2b4aab40f6",
       "target": "f0b489b76ce804bfa0c5",
       "type": "NoFilter"
     },
@@ -372,17 +342,7 @@
     },
     {
       "source": "8a2c46e04e9c6215cc80",
-      "target": "ac260891237f02cc3697",
-      "type": "NoFilter"
-    },
-    {
-      "source": "8a2c46e04e9c6215cc80",
       "target": "6d67463aacee1fbe71e1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "8a2c46e04e9c6215cc80",
-      "target": "ce3472d3c3df3f992050",
       "type": "NoFilter"
     },
     {
@@ -452,16 +412,6 @@
     },
     {
       "source": "f783bd634716cfc06279",
-      "target": "ce3472d3c3df3f992050",
-      "type": "NoFilter"
-    },
-    {
-      "source": "f783bd634716cfc06279",
-      "target": "ac260891237f02cc3697",
-      "type": "NoFilter"
-    },
-    {
-      "source": "f783bd634716cfc06279",
       "target": "6d67463aacee1fbe71e1",
       "type": "NoFilter"
     },
@@ -513,16 +463,6 @@
     {
       "source": "405d77606af3a073db92",
       "target": "f0b489b76ce804bfa0c5",
-      "type": "NoFilter"
-    },
-    {
-      "source": "405d77606af3a073db92",
-      "target": "ce3472d3c3df3f992050",
-      "type": "NoFilter"
-    },
-    {
-      "source": "405d77606af3a073db92",
-      "target": "ac260891237f02cc3697",
       "type": "NoFilter"
     },
     {
