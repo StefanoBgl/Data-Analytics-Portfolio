@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "d40dfbfd809350812e17",
   "position": {
     "x": 992.262991298917,
@@ -69,6 +69,13 @@
                   "Value": "9D"
                 }
               }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "40L"
+                }
+              }
             }
           }
         }
@@ -129,6 +136,27 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            },
+            "cornerType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'rounded'"
+                }
+              }
+            },
+            "cornerRadius": {
+              "expr": {
+                "Literal": {
+                  "Value": "25L"
+                }
+              }
+            },
+            "roundOuterCornersOnly": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

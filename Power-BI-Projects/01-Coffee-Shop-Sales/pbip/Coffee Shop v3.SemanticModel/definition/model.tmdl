@@ -18,9 +18,13 @@ queryGroup Dimensions
 
 	annotation PBI_QueryGroupOrder = 2
 
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 1
+
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["DIM_Product","DIM_Store","FACT_Transaction","Parameter1","Transform Sample File","Sample File","Transform File","Calendar","Measure"]
+annotation PBI_QueryOrder = ["DIM_Product","DIM_Store","FACT_Transaction","Parameter1","Transform Sample File","Sample File","Transform File","Calendar","Measure","MaxTransactionDate"]
 
 annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
 

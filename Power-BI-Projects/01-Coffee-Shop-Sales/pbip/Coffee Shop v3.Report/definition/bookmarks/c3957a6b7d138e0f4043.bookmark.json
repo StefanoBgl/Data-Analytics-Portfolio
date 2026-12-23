@@ -1,9 +1,14 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
   "displayName": "Clear Customer Behaviour",
   "name": "c3957a6b7d138e0f4043",
   "options": {
-    "targetVisualNames": []
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "8ca9c51faa028a63e261",
+      "76390b1232445897af5e",
+      "354970995f27843b7353"
+    ]
   },
   "explorationState": {
     "version": "1.3",
@@ -11,11 +16,168 @@
     "sections": {
       "c5d2f389747ebbc0c1b7": {
         "visualContainers": {
+          "31308f52e3a8a0b9d910": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "354970995f27843b7353": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "70a7ba400c12ab4a988b",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DIM_Store"
+                        }
+                      },
+                      "Property": "Store"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DIM_Store"
+                        }
+                      },
+                      "Property": "Store"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "422632af65d2ea7fa133": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "9cd38ea907310011c4e6",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Calendar"
+                        }
+                      },
+                      "Property": "Week Day"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "22369778101d57860521",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FACT_Transaction"
+                        }
+                      },
+                      "Property": "Transaction Time"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b624b8655e990909882b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "TotalSalesBlank"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FACT_Transaction"
+                        }
+                      },
+                      "Property": "Transaction Time"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Calendar"
+                        }
+                      },
+                      "Property": "Week Day"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FACT_Transaction"
+                        }
+                      },
+                      "Property": "Transaction Time"
+                    }
+                  }
+                ]
+              }
+            }
+          },
           "4b7393d354d44586e585": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "83e98ab530c2e5cc5b0e",
+                  "name": "38beb801e1925ad557da",
                   "type": "TopN",
                   "filter": {
                     "Version": 2,
@@ -117,37 +279,7 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "35acd646c0ba05bba859",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "Total Sales"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "21fffc6ab275c6c1a746",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "Total Sales Previous Month"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "48114041020b27253c36",
+                  "name": "03de8b46a5a06270cc82",
                   "type": "Advanced",
                   "expression": {
                     "Aggregation": {
@@ -162,6 +294,36 @@
                         }
                       },
                       "Function": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "fd3bac2432740460e2a7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "Total Sales"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "209db9f60230fb932df9",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "Total Sales Previous Month"
                     }
                   },
                   "howCreated": 0
@@ -202,46 +364,17 @@
               }
             }
           },
-          "acdb63c3f7b018785d93": {
+          "5f2cae45189558328660": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "76390b1232445897af5e": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "18eb1a984807571ce3c8",
-                  "type": "Advanced",
-                  "expression": {
-                    "Aggregation": {
-                      "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "FACT_Transaction"
-                            }
-                          },
-                          "Property": "Transaction Qty"
-                        }
-                      },
-                      "Function": 1
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "512bdd635a0089d2a0e4",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "DIM_Product"
-                        }
-                      },
-                      "Property": "Product"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "2813f28e7de058230407",
+                  "name": "ca60931d3c30201b1541",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -256,43 +389,9 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "d01b0ab252b2c68c8212",
-                  "type": "Advanced",
+                  "name": "a64fbc07c76770b3b243",
+                  "type": "Categorical",
                   "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "Total Number of Transactions"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "9848783162a4e7c9709c",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "Avg Unit Price"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "scatterChart",
-              "objects": {},
-              "activeProjections": {
-                "Category": [
-                  {
                     "Column": {
                       "Expression": {
                         "SourceRef": {
@@ -301,20 +400,309 @@
                       },
                       "Property": "Product"
                     }
-                  }
-                ],
-                "X": [
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
                   {
-                    "Measure": {
+                    "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Measure"
+                          "Entity": "DIM_Product"
                         }
                       },
-                      "Property": "Avg Unit Price"
+                      "Property": "Product Category"
                     }
                   }
                 ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Values"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "DIM_Product.Product Category"
+                      ],
+                      "isCollapsed": true,
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "DIM_Product"
+                              }
+                            },
+                            "Property": "Product Category"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "DIM_Product.Product"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ]
+            }
+          },
+          "886518892e5eaee4b95d": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "3bba32561315945aa691",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Calendar"
+                        }
+                      },
+                      "Property": "Week Day"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "89c45b9039bb25dc503b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Calendar"
+                        }
+                      },
+                      "Property": "Week of Month"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a7add4750598b4000c10",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Calendar"
+                            }
+                          },
+                          "Property": "Day"
+                        }
+                      },
+                      "Function": 3
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "activeProjections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Calendar"
+                        }
+                      },
+                      "Property": "Week Day"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Calendar"
+                        }
+                      },
+                      "Property": "Week of Month"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "8ca9c51faa028a63e261": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "209fa31f06d0422b3127",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Calendar"
+                        }
+                      },
+                      "Property": "Month Name Full"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2802164774e2bd86db0b",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "c",
+                        "Entity": "Calendar",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "c"
+                                    }
+                                  },
+                                  "Property": "Is Before Max Date"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "true"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Calendar"
+                        }
+                      },
+                      "Property": "Is Before Max Date"
+                    }
+                  },
+                  "howCreated": 1
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "advancedSlicerVisual",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "c",
+                                "Entity": "Calendar",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "c"
+                                            }
+                                          },
+                                          "Property": "Month Name Full"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'June'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "true"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
               }
             }
           },
@@ -322,7 +710,7 @@
             "filters": {
               "byExpr": [
                 {
-                  "name": "da65a0ab964b21baa50a",
+                  "name": "30c983e3811845988550",
                   "type": "TopN",
                   "filter": {
                     "Version": 2,
@@ -424,37 +812,7 @@
                   "howCreated": 0
                 },
                 {
-                  "name": "b371a282b3405d5382e9",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "Total Sales"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "62c1d238d8c259a19e15",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "Total Sales Previous Month"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "601af46260e66b624c6a",
+                  "name": "b8f8727beae607599913",
                   "type": "Advanced",
                   "expression": {
                     "Aggregation": {
@@ -469,6 +827,36 @@
                         }
                       },
                       "Function": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8de21673665cb6210370",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "Total Sales"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c7e49cf343147666d2b1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "Total Sales Previous Month"
                     }
                   },
                   "howCreated": 0
@@ -509,112 +897,41 @@
               }
             }
           },
-          "886518892e5eaee4b95d": {
+          "acdb63c3f7b018785d93": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "8d3ff6d53528d1771563",
+                  "name": "7d8db9a5145b40e4a502",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Calendar"
+                          "Entity": "DIM_Product"
                         }
                       },
-                      "Property": "Week Day"
+                      "Property": "Product"
                     }
                   },
                   "howCreated": 0
                 },
                 {
-                  "name": "add93a245d3ee618be6e",
-                  "type": "Advanced",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Calendar"
-                        }
-                      },
-                      "Property": "Week of Month"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "95aa9e101b3a5bea0c58",
-                  "type": "Advanced",
-                  "expression": {
-                    "Aggregation": {
-                      "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "Calendar"
-                            }
-                          },
-                          "Property": "Day"
-                        }
-                      },
-                      "Function": 3
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "pivotTable",
-              "objects": {},
-              "activeProjections": {
-                "Columns": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Calendar"
-                        }
-                      },
-                      "Property": "Week Day"
-                    }
-                  }
-                ],
-                "Rows": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Calendar"
-                        }
-                      },
-                      "Property": "Week of Month"
-                    }
-                  }
-                ]
-              }
-            }
-          },
-          "f7363180fbd85691b8a0": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "f836885c99b5a4e91aab",
+                  "name": "7ee54cc7d214a2917028",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Calendar"
+                          "Entity": "DIM_Product"
                         }
                       },
-                      "Property": "Week Day"
+                      "Property": "Product Category"
                     }
                   },
                   "howCreated": 0
                 },
                 {
-                  "name": "1d6d72c36e963ba6c409",
+                  "name": "538a8af7e31600e2bec6",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -623,13 +940,105 @@
                           "Entity": "Measure"
                         }
                       },
-                      "Property": "Total Sales"
+                      "Property": "Total Number of Transactions"
                     }
                   },
                   "howCreated": 0
                 },
                 {
-                  "name": "4a4749fe5459a6405b8d",
+                  "name": "eb3568b0071ac900ea03",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "Avg Unit Price"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ffe8c759a3bb04b9aaae",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "FACT_Transaction"
+                            }
+                          },
+                          "Property": "Transaction Qty"
+                        }
+                      },
+                      "Function": 1
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "scatterChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DIM_Product"
+                        }
+                      },
+                      "Property": "Product"
+                    }
+                  }
+                ],
+                "X": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "Avg Unit Price"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "e19cc9326c3a331aed52": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "f7363180fbd85691b8a0": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "5c955b57c496dd046390",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Calendar"
+                        }
+                      },
+                      "Property": "Week Day"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "61b1d9f09404a7c78cab",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -639,6 +1048,21 @@
                         }
                       },
                       "Property": "Total Sales Previous Month"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3479c79dd37020160117",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "Total Sales"
                     }
                   },
                   "howCreated": 0
@@ -663,401 +1087,6 @@
                 ]
               }
             }
-          },
-          "422632af65d2ea7fa133": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "8405269f6a03175d2924",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Calendar"
-                        }
-                      },
-                      "Property": "Week Day"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "02d31b53001759932610",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FACT_Transaction"
-                        }
-                      },
-                      "Property": "Transaction Time"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "c85ccfa2c2d68cb06ed6",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Measure"
-                        }
-                      },
-                      "Property": "TotalSalesBlank"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "pivotTable",
-              "objects": {},
-              "orderBy": [
-                {
-                  "Direction": 1,
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FACT_Transaction"
-                        }
-                      },
-                      "Property": "Transaction Time"
-                    }
-                  }
-                }
-              ],
-              "activeProjections": {
-                "Columns": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Calendar"
-                        }
-                      },
-                      "Property": "Week Day"
-                    }
-                  }
-                ],
-                "Rows": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FACT_Transaction"
-                        }
-                      },
-                      "Property": "Transaction Time"
-                    }
-                  }
-                ]
-              }
-            }
-          },
-          "e19cc9326c3a331aed52": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {}
-            }
-          },
-          "354970995f27843b7353": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "6da8cb507b10a0d2b63a",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "DIM_Store"
-                        }
-                      },
-                      "Property": "Store"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "slicer",
-              "objects": {
-                "merge": {
-                  "data": [
-                    {
-                      "properties": {
-                        "mode": {
-                          "expr": {
-                            "Literal": {
-                              "Value": "'Dropdown'"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              },
-              "activeProjections": {
-                "Values": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "DIM_Store"
-                        }
-                      },
-                      "Property": "Store"
-                    }
-                  }
-                ]
-              }
-            }
-          },
-          "76390b1232445897af5e": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "8450a26f0c9ed00076c7",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "DIM_Product"
-                        }
-                      },
-                      "Property": "Product Category"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "bffe6e0ed9506aab6c75",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "DIM_Product"
-                        }
-                      },
-                      "Property": "Product"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "slicer",
-              "objects": {
-                "merge": {
-                  "data": [
-                    {
-                      "properties": {
-                        "mode": {
-                          "expr": {
-                            "Literal": {
-                              "Value": "'Dropdown'"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              },
-              "activeProjections": {
-                "Values": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "DIM_Product"
-                        }
-                      },
-                      "Property": "Product Category"
-                    }
-                  },
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "DIM_Product"
-                        }
-                      },
-                      "Property": "Product"
-                    }
-                  }
-                ]
-              },
-              "expansionStates": [
-                {
-                  "roles": [
-                    "Values"
-                  ],
-                  "levels": [
-                    {
-                      "queryRefs": [
-                        "DIM_Product.Product Category"
-                      ],
-                      "isCollapsed": true,
-                      "identityKeys": [
-                        {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Entity": "DIM_Product"
-                              }
-                            },
-                            "Property": "Product Category"
-                          }
-                        }
-                      ],
-                      "isPinned": true
-                    },
-                    {
-                      "queryRefs": [
-                        "DIM_Product.Product"
-                      ],
-                      "isCollapsed": true,
-                      "isPinned": true
-                    }
-                  ],
-                  "root": {
-                    "identityValues": null,
-                    "children": [
-                      {
-                        "identityValues": [
-                          {
-                            "Literal": {
-                              "Value": "'Coffee'"
-                            }
-                          }
-                        ],
-                        "isToggled": true
-                      }
-                    ]
-                  }
-                }
-              ]
-            }
-          },
-          "8ca9c51faa028a63e261": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "de3c8714622d355a0599",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Calendar"
-                        }
-                      },
-                      "Property": "Month Name Full"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "advancedSlicerVisual",
-              "objects": {
-                "merge": {
-                  "general": [
-                    {
-                      "properties": {
-                        "filter": {
-                          "filter": {
-                            "Version": 2,
-                            "From": [
-                              {
-                                "Name": "c",
-                                "Entity": "Calendar",
-                                "Type": 0
-                              }
-                            ],
-                            "Where": [
-                              {
-                                "Condition": {
-                                  "In": {
-                                    "Expressions": [
-                                      {
-                                        "Column": {
-                                          "Expression": {
-                                            "SourceRef": {
-                                              "Source": "c"
-                                            }
-                                          },
-                                          "Property": "Month Name Full"
-                                        }
-                                      }
-                                    ],
-                                    "Values": [
-                                      [
-                                        {
-                                          "Literal": {
-                                            "Value": "'June'"
-                                          }
-                                        }
-                                      ]
-                                    ]
-                                  }
-                                }
-                              }
-                            ]
-                          }
-                        }
-                      }
-                    }
-                  ],
-                  "selection": [
-                    {
-                      "properties": {
-                        "strictSingleSelect": {
-                          "expr": {
-                            "Literal": {
-                              "Value": "true"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          },
-          "31308f52e3a8a0b9d910": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {}
-            }
-          },
-          "5f2cae45189558328660": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {}
-            }
-          }
-        },
-        "visualContainerGroups": {
-          "5fb13f73110bd4b5c7ee": {
-            "isHidden": false
-          },
-          "3f9dd933ac34dd544c02": {
-            "isHidden": false
           }
         }
       }

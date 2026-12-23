@@ -599,7 +599,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "DIM_Store",
-			          "ConceptualProperty": "location_id"
+			          "ConceptualProperty": "store_id"
 			        }
 			      },
 			      "State": "Generated",

@@ -44,7 +44,7 @@ table FACT_Transaction
 		annotation SummarizationSetBy = Automatic
 
 	column 'Unit Price'
-		dataType: double
+		dataType: decimal
 		lineageTag: 6bbf111a-2f69-42b2-a64c-35cdfec21d74
 		summarizeBy: sum
 		sourceColumn: Unit Price
@@ -63,7 +63,7 @@ table FACT_Transaction
 		annotation SummarizationSetBy = Automatic
 
 	column Sales
-		dataType: double
+		dataType: decimal
 		lineageTag: 04d6253b-c167-4974-952a-0e9cb63632de
 		summarizeBy: sum
 		sourceColumn: Sales
@@ -82,12 +82,12 @@ table FACT_Transaction
 				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
 				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File"}),
 				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File", Table.ColumnNames(#"Transform File"(#"Sample File"))),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Table Column1",{{"Source.Name", type text}, {"transaction_id", Int64.Type}, {"transaction_date", type date}, {"transaction_time", type time}, {"store_id", Int64.Type}, {"product_id", Int64.Type}, {"unit_price", type number}, {"transaction_qty", Int64.Type}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Table Column1",{{"Source.Name", type text}, {"transaction_id", Int64.Type}, {"transaction_date", type date}, {"transaction_time", type time}, {"store_id", Int64.Type}, {"product_id", Int64.Type}, {"unit_price", Currency.Type}, {"transaction_qty", Int64.Type}}),
 				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Source.Name", "transaction_id"}),
 				    #"Replace Headers" = Table.TransformColumnNames(#"Removed Columns", each Text.Replace(_,"_"," ")),
 				    #"Capitalize Headers" = Table.TransformColumnNames(#"Replace Headers", Text.Proper),
 				    #"Added Custom" = Table.AddColumn(#"Capitalize Headers", "Sales", each [Unit Price]*[Transaction Qty]),
-				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"Sales", type number}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"Sales", Currency.Type}}),
 				    #"Calculated Start of Hour" = Table.TransformColumns(#"Changed Type1",{{"Transaction Time", Time.StartOfHour, type time}})
 				in
 				    #"Calculated Start of Hour"

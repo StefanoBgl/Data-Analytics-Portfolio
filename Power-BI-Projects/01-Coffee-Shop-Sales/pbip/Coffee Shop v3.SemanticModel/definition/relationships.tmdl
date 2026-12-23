@@ -8,5 +8,5 @@ relationship e11e1f84-1377-63d7-c37c-ff9140099522
 
 relationship fb431f0a-f78a-6b42-61e6-4e5c43a017ef
 	fromColumn: FACT_Transaction.'Store Id'
-	toColumn: DIM_Store.location_id
+	toColumn: DIM_Store.store_id
 

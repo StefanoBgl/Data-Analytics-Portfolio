@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "8db1a5410905117b2d33",
   "position": {
     "x": 691.92601950291692,
@@ -137,7 +137,7 @@
             "innerPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "25L"
+                  "Value": "35L"
                 }
               }
             }
@@ -170,7 +170,7 @@
             "clusteredGapOverlaps": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -229,6 +229,31 @@
           },
           "selector": {
             "metadata": "Measure.Total Sales Previous Month"
+          }
+        },
+        {
+          "properties": {
+            "cornerType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'rounded'"
+                }
+              }
+            },
+            "cornerRadius": {
+              "expr": {
+                "Literal": {
+                  "Value": "25L"
+                }
+              }
+            },
+            "roundOuterCornersOnly": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
           }
         }
       ],
