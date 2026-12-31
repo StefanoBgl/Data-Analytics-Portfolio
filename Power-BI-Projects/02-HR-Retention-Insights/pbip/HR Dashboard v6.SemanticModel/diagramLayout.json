@@ -181,6 +181,16 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "HR Data Analysis_English",
+          "nodeLineageTag": "8ecd0fde-6b72-4bd3-9df7-e4f23cb3ac14",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

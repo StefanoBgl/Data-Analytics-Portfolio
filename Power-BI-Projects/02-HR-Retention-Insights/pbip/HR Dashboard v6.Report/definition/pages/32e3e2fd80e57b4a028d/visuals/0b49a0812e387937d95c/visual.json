@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "0b49a0812e387937d95c",
   "position": {
     "x": 0,
@@ -20,16 +20,16 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DIM_Business Unit"
+                      "Entity": "DIM_Job"
                     }
                   },
-                  "Property": "Business Unit"
+                  "Property": "Job Role"
                 }
               },
-              "queryRef": "DIM_Business Unit.Business Unit",
-              "nativeQueryRef": "Business Unit",
+              "queryRef": "DIM_Job.Job Role",
+              "nativeQueryRef": "Job Role",
               "active": true,
-              "displayName": "Business Unit"
+              "displayName": "Job Role"
             }
           ],
           "fieldParameters": [

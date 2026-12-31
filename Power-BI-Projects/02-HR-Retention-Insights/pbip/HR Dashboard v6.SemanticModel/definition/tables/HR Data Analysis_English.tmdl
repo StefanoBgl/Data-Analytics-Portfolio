@@ -1,0 +1,159 @@
+table 'HR Data Analysis_English'
+	lineageTag: 8ecd0fde-6b72-4bd3-9df7-e4f23cb3ac14
+
+	column 'Employee ID'
+		dataType: string
+		lineageTag: 87cb03c9-c854-45c9-8eed-0a9197798a78
+		summarizeBy: none
+		sourceColumn: Employee ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Full Name'
+		dataType: string
+		lineageTag: bf267981-4f4e-405a-aaf8-433da7b47977
+		summarizeBy: none
+		sourceColumn: Full Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Job Title'
+		dataType: string
+		lineageTag: 0c1fc61e-27e2-4a46-b596-3b71b22cf3d5
+		summarizeBy: none
+		sourceColumn: Job Title
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 4cc2ff10-2542-4b1e-8788-9c6ffcc8e182
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Unit'
+		dataType: string
+		lineageTag: cc10f15a-08f5-4b5c-b903-64c6737e4fa3
+		summarizeBy: none
+		sourceColumn: Business Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: f80b0bc7-3a31-4f39-a186-391b146aea01
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ethnicity
+		dataType: string
+		lineageTag: 7bd4de90-4a61-4f40-9262-3ee8b9adcbf1
+		summarizeBy: none
+		sourceColumn: Ethnicity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 658fb490-55a0-4031-ab41-d1859df81c10
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hire Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 79ac70ad-01f2-40a1-a2f1-41b5d961e9cf
+		summarizeBy: none
+		sourceColumn: Hire Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Annual Salary'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a4afdff-f4b5-45a5-aab6-3834adf00e24
+		summarizeBy: sum
+		sourceColumn: Annual Salary
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bonus %'
+		dataType: double
+		lineageTag: 4a4f4f6d-bbe6-4315-853a-d1fbac26db38
+		summarizeBy: sum
+		sourceColumn: Bonus %
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Country
+		dataType: string
+		lineageTag: bdc2dd14-7c6a-4bd3-bc11-07fc39abdfe9
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 17ff0a68-b6f5-4907-a89c-9b20cb4b6694
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exit Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 19500c70-c9ae-428f-90db-80a5de217f6a
+		summarizeBy: none
+		sourceColumn: Exit Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Latitude
+		dataType: double
+		lineageTag: baa8995f-d42b-410a-bc13-2a4a91703068
+		summarizeBy: sum
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitude
+		dataType: double
+		lineageTag: 4cb9a189-9852-4ced-a981-f3517c7ad668
+		summarizeBy: sum
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'HR Data Analysis_English' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\GitHub\Data-Analytics-Portfolio\Power-BI-Projects\02-HR-Retention-Insights\Data\HR Data Analysis_English.csv"),[Delimiter=";", Columns=16, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Employee ID", type text}, {"Full Name", type text}, {"Job Title", type text}, {"Department", type text}, {"Business Unit", type text}, {"Gender", type text}, {"Ethnicity", type text}, {"Age", Int64.Type}, {"Hire Date", type date}, {"Annual Salary", Int64.Type}, {"Bonus %", type number}, {"Country", type text}, {"City", type text}, {"Exit Date", type date}, {"Latitude", type number}, {"Longitude", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

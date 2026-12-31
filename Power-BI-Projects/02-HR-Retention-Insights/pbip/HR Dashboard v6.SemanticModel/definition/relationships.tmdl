@@ -35,3 +35,23 @@ relationship 89e48cc1-7d0f-74b2-83e1-e0b6192cc52f
 	fromColumn: FACT_Employees.'Job Index'
 	toColumn: DIM_Job.Index
 
+relationship AutoDetected_85bff0fa-ec1e-46ba-870a-570db3c8f600
+	fromColumn: 'HR Data Analysis_English'.Gender
+	toColumn: DIM_Gender.Gender
+
+relationship AutoDetected_41effe14-c7e7-4826-b1c3-c2087aae4826
+	fromColumn: 'HR Data Analysis_English'.City
+	toColumn: DIM_City.City
+
+relationship AutoDetected_028569da-3577-4237-9abf-8a4535aaec09
+	fromColumn: 'HR Data Analysis_English'.Ethnicity
+	toColumn: DIM_Ehtnicity.Ethnicity
+
+relationship AutoDetected_58b1cf7e-b0cd-4c4f-9ce9-38340949880a
+	fromColumn: 'HR Data Analysis_English'.Department
+	toColumn: DIM_Department.Department
+
+relationship AutoDetected_850aff01-ed9a-4fe0-bb4a-f9191b499571
+	fromColumn: 'HR Data Analysis_English'.'Business Unit'
+	toColumn: 'DIM_Business Unit'.'Business Unit'
+
