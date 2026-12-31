@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "91e901fa47e59b462c07",
   "position": {
     "x": 0,
@@ -372,6 +372,13 @@
                   "Value": "'lineAndMarker'"
                 }
               }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'TopCenter'"
+                }
+              }
             }
           }
         }
@@ -468,6 +475,31 @@
           "selector": {
             "metadata": "Measure.Retention Rate"
           }
+        },
+        {
+          "properties": {
+            "cornerType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'rounded'"
+                }
+              }
+            },
+            "cornerRadius": {
+              "expr": {
+                "Literal": {
+                  "Value": "35L"
+                }
+              }
+            },
+            "roundOuterCornersOnly": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
         }
       ],
       "layout": [
@@ -476,14 +508,14 @@
             "clusteredGapOverlaps": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
             "clusteredGapSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "5D"
                 }
               }
             }

@@ -84,8 +84,12 @@ table DIM_Date
 		source = ```
 				let 
 				// Create parameter 
-				    StartDate = List.Min(FACT_Employees[Hire Date]),
-				    EndDate = List.Max(FACT_Employees[Exit Date]),
+				    HireDates = List.Buffer(FACT_Employees[Hire Date]),
+				    ExitDates = List.Buffer(FACT_Employees[Exit Date]),
+				    MinDate = List.Min(HireDates),
+				    MaxDate = List.Max(ExitDates),
+				    StartDate = #date(Date.Year(MinDate), 1, 1),
+				    EndDate = #date(Date.Year(MaxDate), 12, 31),
 				    Step = Duration.Days(EndDate - StartDate)+1, 
 				// Create the List of date
 				    Source = List.Dates(StartDate,Step, #duration(1,0,0,0)), 

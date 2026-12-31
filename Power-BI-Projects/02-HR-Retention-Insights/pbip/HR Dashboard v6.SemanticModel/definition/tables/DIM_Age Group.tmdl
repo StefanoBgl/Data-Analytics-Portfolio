@@ -36,9 +36,9 @@ table 'DIM_Age Group'
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("D:\Accelerate Career with Power BI\Project 2 - HR Analysis\Dataset\HR Data Analysis_English.xlsx"), null, true),
-				    TBL_Employees_Table = Source{[Item="TBL_Employees",Kind="Table"]}[Data],
-				    #"Changed Type" = Table.TransformColumnTypes(TBL_Employees_Table,{{"Employee ID", type text}, {"Full Name", type text}, {"Job Title", type text}, {"Department", type text}, {"Business Unit", type text}, {"Gender", type text}, {"Ethnicity", type text}, {"Age", Int64.Type}, {"Hire Date", type date}, {"Annual Salary", Int64.Type}, {"Bonus %", type number}, {"Country", type text}, {"City", type text}, {"Exit Date", type date}, {"Latitude", type number}, {"Longitude", type number}}),
+				    Source = Csv.Document(File.Contents(DataSource),[Delimiter=";", Columns=16, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Employee ID", type text}, {"Full Name", type text}, {"Job Title", type text}, {"Department", type text}, {"Business Unit", type text}, {"Gender", type text}, {"Ethnicity", type text}, {"Age", Int64.Type}, {"Hire Date", type date}, {"Annual Salary", Int64.Type}, {"Bonus %", type number}, {"Country", type text}, {"City", type text}, {"Exit Date", type date}, {"Latitude", type number}, {"Longitude", type number}}),
 				    #"Added Age Group" = Table.AddColumn(#"Changed Type", "Age Group", each if [Age] < 30 then "<30" else if [Age] < 40 then "30-39" else if [Age] < 50 then "40-49" else if [Age] < 60 then "50-59" else ">60"),
 				    #"Removed Other Columns" = Table.SelectColumns(#"Added Age Group",{"Age Group"}),
 				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns"),
